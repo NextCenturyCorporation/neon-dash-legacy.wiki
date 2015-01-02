@@ -6,7 +6,7 @@ The Neon Geo Temporal Dashboard (neon-gtd) is a sample analysis dashboard built 
 
 ## Want to See Neon Working? ##
 
-To see an example of neon-gtd, [[Click here|http://54.88.152.130:8080/neon-examples/angular-demo/app/#]].  This dashboard application has been loaded with a few sample Earthquake and Twitter datasets to demonstrate multiple data views working together.  Use of the dashboard is described in the [[Neon GTD User Guide]].
+To see an example of neon-gtd, [[Click here|http://demo.neonframework.org/neon-examples/app/#]].  This dashboard application has been loaded with a few sample Earthquake and Twitter datasets to demonstrate multiple data views working together.  Use of the dashboard is described in the [[Neon GTD User Guide]].
 
 Each of the widgets in the example application is independent; they do not communicate with each other directly.  Instead, the power of Neon is that the widgets set filters, get data from Neon, and receive alerts that they should update their view through Neon. 
 
