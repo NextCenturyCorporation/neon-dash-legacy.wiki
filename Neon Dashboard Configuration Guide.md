@@ -1,0 +1,608 @@
+To run the Neon Dashboard, create a JSON configuration file at __app/config/config.json__.
+
+A sample configuration file is available in the git repository at __app/config/sample.config.json__.
+
+# Configuration File Options
+__datasets__ - An array of dataset objects representing datasets available through the NEON Dashboard. Each dataset objects has the following properties:
+
+* __name__
+* __datastore__
+* __hostname__
+* __layout__
+* __connectOnLoad__
+* __databases__
+* __relations__
+* __mapLayers__
+* __mapConfig__
+* __linkyConfig__
+* __options__
+
+See [__Dataset Object Options__](#datasetObjectOptions) for details.
+
+__layouts__ - An object containg names of visualization layouts each mapped to an array of visualization objects. These define the structure, orientation, and default options for visualizations in a dashboard. Layouts here are available for the objects in the __datasets__ property. Each visualization object has the following properties:
+
+* __name__
+* __icon__
+* __type__
+* __sizeX__
+* __sizeY__
+* __minSizeX__
+* __minSizeY__
+* __bindings__
+
+See [__Visualization Object Options__](#visualizationObjectOptions) for details.
+
+__visualizations__ - An array of visualization objects representing visualizations available through the "Add Visualization" button in the navigation bar. See [__Visualization Object Options__](#visualizationObjectOptions) for details.
+
+__dashboard__ - (Optional) Miscellaneous properties. See [__Dashboard Options__](#dashboardOptions) for details.
+
+__userale__ - (Optional) Properties for logging user interaction through Draper Laboratory's User-ALE library.  See [__User-ALE Options__](#userAleOptions) for details.
+
+For more information about the User-ALE library, visit their [GitHub Page](https://github.com/draperlaboratory/user-ale).
+
+__opencpu__ - (Optional) Properties for adding behavior from the Neon OpenCPU library to the Timeline.  See [__OpenCPU Options__](#openCpuOptions) for details. 
+
+For more information about OpenCPU, visit their [website](https://www.opencpu.org/).
+
+__dig__ - (Optional) Properties for linking the Neon Dashboard to an external DIG application.  See [__DIG Options__](#digOptions) for details.
+
+For more information about DIG, visit their [GitHub Page](https://github.com/NextCenturyCorporation/dig).
+
+__help__ - (Optional) Location paths to guides and videos to link to in the navigation bar help menu. See [__Help Options__](#helpOptions) for details.
+ 
+__files__ - (Optional) File paths to other configuration files containing additional datasets and layouts.  This option is available for users who want to save datasets and/or layouts in files separate from the config.json file.  See [__File Options__](#fileOptions) for details.
+
+<a id="datasetObjectOptions"></a>
+# Dataset Object Options
+Example:
+
+```JSON
+"datasets": [{
+    "name": "Earthquakes",
+    "datastore": "mongo",
+    "hostname": "localhost",
+    "layout": "default",
+    "databases": [{
+        "name": "test",
+        "prettyName": "Default DB",
+        "tables": [{
+            "name": "earthquakes",
+            "prettyName": "Earthquakes",
+            "fields": [{
+                "columnName": "_id",
+                "hide": true
+            }],
+            "mappings": {
+                "date": "time",
+                "latitude": "latitude",
+                "longitude": "longitude",
+                "line_category": "type",
+                "bar_x_axis": "net",
+                "y_axis": "mag",
+                "color_by": "magType",
+                "size_by": "mag",
+                "sort_by": "time",
+                "count_by": "net"
+            }
+        }]
+    }],
+    "mapConfig": {
+        "bounds" : {
+            "left": -180,
+            "bottom": -90,
+            "right": 180,
+            "top": 90
+        }
+    },
+    "mapLayers": [{
+        "name": "Earthquakes Points",
+		"database": "test",
+        "table": "earthquakes",
+        "type": "points",
+        "active":  true,
+        "limit": 5000,
+        "latitudeMapping": "latitude",
+        "longitudeMapping": "longitude",
+        "colorBy": "magType",
+        "sizeBy": "mag"
+    }]
+}]
+```
+__name__ - A label for the dataset displayed in the UI.
+
+__datastore__ - The type of database server:
+
+* mongo
+* sparksql
+* elasticsearch
+
+__hostname__ - The host name/address of the database server.
+
+__layout__ - (Optional) The name of the visualization layout created when the dataset is displayed. The name corresponds to the layout in the __layouts__ property. Default: "default".
+
+__connectOnLoad__ - (Optional) Whether this dataset is automatically displayed when the dashboard is first loaded. If multiple datasets have this value set to true, only the first one with this field will be loaded. Default: false.
+
+__databases__ - An array of database objects each with the following properties:
+
+* __name__
+* __prettyName__
+* __tables__
+
+Databases will appear in dropdown boxes in the order they are listed. See [__Database Object Options__](#databaseObjectOptions) for details.
+
+__relations__ - An array of relation objects. Each relation obect has one or more properties whose names each correspond to a database in the dataset ("database property"). Each database property is mapped to another object which has one or more properties whose names each correspond to a table in the database ("table property"). Each table property is mapped to the name of a field in that table. The primary use of this feature is to sync filters on like fields in different tables/collections.
+
+Example:
+```JSON
+"relations": [{
+    "database1": {
+        "tableA": "fieldX",
+        "tableB": "fieldY"
+    } ,
+    "database2": {
+        "tableC": "fieldZ"
+    }
+}]
+```
+For more information about relations, please see the [Neon Dashboard User's Guide](https://github.com/NextCenturyCorporation/neon-gtd/wiki/Neon-GTD-User-Guide).
+
+__mapLayers__ - An array of map layer objects for the Map visualization each with the following properties:
+
+* __name__
+* __database__
+* __table__
+* __type__
+* __active__
+* __limit__
+* __latitudeMapping__
+* __longitudeMapping__
+* __colorBy__
+* __sizeBy__
+* __defaultColor__
+* __gradient__
+* __popupFields__
+* __sourceMapping__
+* __targetMapping__
+* __weightMapping__
+* __nodeColorBy__
+* __lineColorBy__
+* __nodeDefaultColor__
+* __lineDefaultColor__
+
+See [__Map Layer Object Options__](#mapLayerObjectOptions) for details.
+
+__mapConfig__ - (Optional) Configuration options for the Map visualization with the following properties:
+
+* __bounds__
+
+See [__Map Configuration Options__](#mapConfigOptions) for details.
+
+__linkyConfig__ - (Optional) Link configuration options for with the following properties:
+
+* __mentions__
+* __hashtags__
+* __urls__
+* __linkTo__
+
+See [__Linky Configuration Options__](#linkyConfigOptions) for details.
+
+__options__ - (Optional) Miscellaneous configuration options with the following properties:
+
+* __colorMaps__
+* __mapBaseLayer__
+* __checkForNullCoordinates__
+
+See [__Options Object Options__](#optionsObjectOptions) for details.
+
+<a id="databaseObjectOptions"></a>
+# Database Object Options
+__name__ - The name of the database.
+
+__prettyName__ - (Optional) A label for the database displayed in the UI. Default: The database __name__.
+
+__tables__ - An array of table/collection objects each with the following properties:
+
+* __name__
+* __prettyName__
+* __fields__
+* __mappings__
+* __enableRowSelection__
+
+Tables will appear in dropdown boxes in the oreder they are listed. See [__Table Object Options__](#tableObjectOptions) for details.
+
+<a id="tableObjectOptions"></a>
+# Table Object Options
+__name__ - The name of the table.
+
+__prettyName__ - (Optional) A label for the table displayed in the UI. Default: The table __name__.
+
+__fields__ - (Optional) An array of field objects with the following properties:
+
+* __columnName__
+* __prettyName__
+* __hide__
+
+Fields will appear the the Data Table in the order they are listed. See [__Field Object Options__](#fieldObjectOptions) for details.
+
+__mappings__ - (Optional) A mapping of specific configuration properties to field names. These fields will be used by any instance of the specified visualization unless that instance has an overriding field data binding. The following properties are available:
+
+* __date__ - The date field used by the Timeline, Ops Clock, Line Chart, Graph, Filter Builder, News Feed, and Map.
+* __latitude__ - The latitude field used by the Map.
+* __longitude__ - The longitude field used by the Map.
+* __line_category__ - The group field used by the Line Chart.
+* __bar_x_axis__ - The X-axis field used by the Bar Chart.
+* __y_axis__ - The Y-axis field used by the Bar Chart and Line Chart.
+* __color_by__ - The coloring field used by the Map.
+* __size_by__ - The sizing field used by the Map.
+* __nodeColorBy__ - The nodes coloring field used in the map.
+* __lineColorBy__ - The lines coloring field used in the map.
+* __sort_by__ - The sorting field used by the Data Table.
+* __count_by__ - The field used by the Aggregation Table.
+* __tags__ - The tag field used by the Text Cloud.
+* __graph_nodes__ - The nodes field used by the Graph.
+* __graph_links__ - The links field used by the Graph.
+* __graph_node_name__ - The nodes name field used by the Graph.
+* __graph_link_name__ - The links name field used by the Graph.
+* __graph_node_size__ - The nodes size field used by the Graph.
+* __graph_link_size__ - The links size field used by the Graph.
+* __graph_flag__ - The flag field used by the Graph.
+* __graph_flag_mode__ - The flag mode used by the Graph. Options: result, linked, or all.
+* __graph_tooltip_id_label__ - A label for the id field in the tooltip used by the Graph.
+* __graph_tooltip_data_label__ - A label for the data field in the tooltip used by the Graph.
+* __graph_tooltip_name_label__ - A label for the name field in the tooltip used by the Graph.
+* __graph_tooltip_size_label__ - A label for the size field in the tooltip used by the Graph.
+* __graph_tooltip_flag_label__ - A label for the flag field in the tooltip used by the Graph.
+* __graph_tooltip_source_name_label__ - A label for the source name field in the tooltip used by the Graph.
+* __graph_tooltip_target_name_label__ - A label for the target name field in the tooltip used by the Graph.
+* __graph_tooltip_source_size_label__ - A label for the source size field in the tooltip used by the Graph.
+* __graph_tooltip_target_size_label__ - A label for the target size field in the tooltip used by the Graph.
+* __newsfeed_name__ - A name for the news feed used by the News Feed and Graph.
+* __newsfeed_type__ - The type of news feed used by the News Feed and Graph.
+* __newsfeed_text__ - The text field used by the Graph.
+* __allCoordinates__ - All coordinate fields used by the Map.
+
+__enableRowSelection__ - (Optional) Whether selecting a row in the Data Table results in a new point to be added to the Map that displays the location. Default: false.
+
+<a id="fieldObjectOptions"></a>
+# Field Object Options
+__columnName__ - The name of the field in the table.
+
+__prettyName__ - (Optional) A label for the field displayed in the UI. Default: The field __name__.
+
+__hide__ - (Optional) If true, will hide the field in the Data Table. Default: false.
+
+<a id="mapConfigOptions"></a>
+# Map Configuration Options
+__bounds__ - The starting bounds (the zoom and position of the map) for each Map using the latitude and longitude coordinates set in the following properties:
+
+* __top__ - Number between -90 and 90.
+*  __bottom__ - Number between -90 and 90.
+*  __left__ - Number between -180 and 180.
+*  __right__ - Number between -180 and 180.
+
+If no bounds are configured, each map will set its starting bounds to the minimum required to display all of its current data.
+
+<a id="mapLayerObjectOptions"></a>
+# Map Layer Object Options
+__name__ - (Optional) A label for the map layer displayed in the UI. Default: The map layer __table__.
+
+__database__ - The name of the database.
+
+__table__ - The name of the table.
+
+__type__ - The type of map layer:
+
+* __points__
+* __heatmap__
+* __cluster__
+* __node__
+
+__active__ - (Optional) Whether filtering on this map layer starts enabled. Filtering on map layers can be enabled or disabled through a Map's options menu. If false, a layer will not restrict its data to a user-selected geo box. Default: false.
+
+__limit__ - (Optional) A number for the data record limit on all queries for this map layer because quieres resulting in too many data records can cause the dashboard to crash. Default: 1000.
+
+__latitudeMapping__ - (Optional) The name of the latitude field. Default: latitude.
+
+__longitudeMapping__ - (Optional) The name of the longitude field. Default: longitude.
+
+__colorBy__ - (Optional) The name of the field used to color points on this map layer. Used by points layer and cluster layers. Its recommended that only fields with a small set of discrete values be used. Default: All points are the same color.
+
+__sizeBy__ - (Optional) The name of the fields used to size points on the map layer. Only used by points and heatmap layers. Its recommended that only numeric fields be used. Default: All points are the same size.
+
+__defaultColor__ - (Optional) The default color of points on the points and cluster layers. Default: #00ff00.
+
+__gradient__ - (Optional) Whether a gradient is applied to a points layer. If true, the points are colored in a gradient from red to blue based on the date specified in the __sizeBy__ property. Default: false.
+
+__popupFields__ - (Optional) An array of fields to display when a cluster is selected. Default: The number of points in the cluster.
+
+__sourceMapping__ - (Optional) The name of the source field used on a node layer. The field must be an object containing __latitudeMapping__ and __longitudeMapping__. Default: to.
+
+__targetMapping__ - (Optional) The name of the target field used on a node layer. The field must be an object containing __latitudeMapping__ and __longitudeMapping__. Default: from.
+
+__weightMapping__ - (Optional) The name of the weight field used on a node layer to determine the size of the nodes and lines. Default: wgt.
+
+__nodeColor__ - (Optional) The name of the field contained in both __sourceMapping__ and __targetMapping__ that is used on a node layer to color nodes by.
+
+__lineColor__ - (Optional) The name of the field used on a node layer to color lines by.
+
+__nodeDefaultColor__ - (Optional) The default node color used on a nodes layer.
+
+__lineDefaultColor__ - (Optional) The default line color used on a nodes layer.
+
+<a id="linkyConfigOptions"></a>
+# Linky Configuration Options
+__mentions__ - (Optional) Whether mentions should be linked. Default: false.
+
+__hashtags__ - (Optional) Whether hashtags should be linked. Default: false.
+
+__urls__ - (Optional) Whether urls should be linked. Default: false.
+
+__linkTo__ - (Optional) Where __mentions__ and __hashtags__ should link to. Available options are:
+
+* twitter
+* instagram
+* github
+
+Default: twitter
+
+<a id="optionsObjectOptions"></a>
+# Option Object Options
+__colorMaps__ - (Optional) A list of objects containing color mappings for specific fields in a database. Each item contains a database name with an object containing table names. Each table name contains a list of fields in that table with a list of field values to colors. These values will be used to color points in the map on the points layer if the field is defined in __colorBy__ with the correct database and table name. Any missing field values will use the __defaultColor__ property. Example:
+
+```JSON
+"options": {
+	"colorMaps": {
+		"myDatabase": {
+			"myTable": {
+				"myField": {
+					"fieldA": "#123456",
+					"fieldB": "#654321"
+				}
+			}
+		}
+	}
+}
+```
+
+__mapBaseLayer__ - (Optional) The Map's base layer configuration options with the following properties:
+
+* __color__: dark or light
+* __protocol__: http or https
+
+Default: light and http
+
+__checkForNullCoordinates__ - (Optional) Whether the Map should check for null coordinates. Default: false.
+
+<a id="visualizationObjectOptions"></a>
+# Visualization Object Options
+Example:
+
+```JSON
+{
+    "name": "Map",
+    "icon": "img/visualizations/Map64.png" ,
+    "type": "map",
+    "sizeX": 4,
+    "sizeY": 4,
+    "minSizeX": 2,
+    "minSizeY": 2,
+    "bindings": {}
+}
+```
+
+__name__ - (Optional) A label for the visualization displayed in the "Add Visualization" popup.
+
+__icon__ - (Optional) The file path to the icon for the visualization displayed in the "Add Visualization" popup.
+
+__type__ - The type of visualization:
+
+* __filter-builder__ - A Filter Builder
+* __query-results-table__ – A Data Table
+* __timeline-selector__ – A Timeline
+* __map__ – A Map
+* __circular-heat-form__ – An Ops Clock
+* __linechart__ – A Line Chart
+* __barchart__ – A Bar Chart
+* __sunburst__ – A Suburst Chart
+* __tag-cloud__ – A Text Cloud
+* __count-by__ – An Aggregation Table
+* __directed-graph__ - A Graph
+* __newsfeed__ - A News Feed
+* __gantt-chart__ - A Gantt Chart
+
+__sizeX__ - The starting width of the visualization. By default, the width is divided into 6 columns. Therefore, a visualization with a __sizeX__ of 2 would have a width of 1/3rd of the screen.
+
+__sizeY__ - The starting height of the visualization.
+
+__minSizeX__ - (Optional) The minimum width of the visualization. Note that most visualizations do not support a width of less than 2. Default: 2.
+
+__minSizeY__ - (Optional) The minimum height of the visualization. Note that most visualizations do not support a width of less than 2. Default: 2.
+
+__bindings__ - (Optional) The data bindings used by the visualization. Whenever the visualization is created - either by selecting a dataset (in the __layouts__ property) or through the "Add Visualization" popup (in the __visualizations__ property) - it will use its data bindings to set is starting database, table, and fields. If no data binding is set for an option, the visualization will  use the first option in the appropriate dropdown. We suggest that you only configure bindings for visualization objects in the __layouts__ property.
+
+The following bindings are available:
+
+* __bind-title__ -The title displayed in the UI for the visualization
+* __bind-database__ -The database
+* __bind-table__ - The table
+* __bind-date-field__ - The date field
+* __bind-tag-field__ - The tag field
+* __bind-x-axis-field__ - The x-axis field
+* __bind-y-axis-field__ - The x-axis field
+* __bind-category-field__ - The group field
+* __bind-aggregation-field__ - In the Aggregation table, this is the secondary aggregation field. In all others, this is the aggregation type
+* __bind-count-field__ - The field used in the Aggregation Table
+* __override-start-date__ - The start date
+* __override-end-date__ - The end date
+* __bind-latitude-field__ - The latitude field
+* __bind-longitude-field__ - The longitude field
+* __bind-color-field__ - The field to color layers by
+* __bind-size-field__ - The field to size by
+* __bind-granularity__ - The granularity field
+* __bind-feed-name__ - A name for the news feed
+* __bind-feed-type__ - The type of news feed
+* __bind-head-field__ - The head field
+* __bind-name-field__ - The name field used in the News Feed
+* __bind-text-field__ - The text field used in the News Feed
+* __bind-aggregation__ - The aggregation type
+* __bind-row-title-field__ - The row title field
+* __bind-start-field__ - The start field
+* __bind-end-field__ - The end field
+* __bind-color-field__ - The color field
+* __bind-group-fields__ - A string of group fields separated by a comma
+* __bind-selected-groups__ - A string of selected group fields separated by a comma
+
+All visualizations except the Filter Builder, Graph, Gantt Chart, and Map use the __bind-database__ and __bind-table__ bindings and all visualizations except the Filter Builder Gantt Chart, and Map use the __bind-title__ binding. The following visualizations use the listed bindings:
+
+* Timeline: __bind-date-field__, __bind-granularity__
+* Ops Clock: __bind-date-field__
+* Text Cloud: __bind-tag-field__
+* Line Chart: __bind-date-field__, __bind-y-axis-field__, __bind-category-field__, __bind-aggregation-field__, __bind-granularity__
+* Bar Chart: __bind-x-axis-field__, __bind-y-axis-field__, __bind-aggregation-field__
+* Aggregation table: __bind-count-field__, __bind-aggregation__, __bind-aggregation-field__
+* Graph: __bind-feed-name__, __bind-feed-type__
+* News Feed: __bind-head-field__, __bind-name-field__, __bind-date-field__, __bind-text-field__, __bind-feed-name__, __bind-feed-type__
+* Gantt Chart: __bind-row-title-field__, __bind-start-field__, __bind-end-field__, __bind-color-field__, __bind-group-fields__, __bind-selected-groups__
+
+<a id="dashboardOptions"></a>
+# Dashboard Options
+__gridsterColumns__ - (Optional) The width of the Neon Dashboard in gridster units.  Default:  6.
+
+__gridsterMargins__ - (Optional) The margins for the visualizations in the Neon Dashboard in pixels.  Default:  10.
+
+__hideNavbarItems__ - (Optional) Whether to hide the buttons in the navigation bar, including the “Choose Dataset” and “Add Visualization” buttons.  Default:  false.
+
+__hideAdvancedOption__ - (Optional) Whether to hide all database, table, and field selection dropdowns in the options menus for all visualizations.  Default:  false.
+
+__hideAddVisualizationsButton__ - (Optional) Whether to hide the "Add Visualizations" button. Default: false.
+
+__hideErrorNotifications__ - (Optional) Whether to hide the error notification popups for all visualizations .  Default:  false.
+
+__hideHeaders__ - (Optional) Whether to hide the headers containing the table name and options menu for all visualizations.  Default:  false.
+
+__showFilterStatusTray__ - (Optional) Whether to show the filter status menu in the navigation bar. Default: false.
+
+__hideCloseButton__ - (Optional) Whether to hide the close button for all visualizations. Default: false.
+
+__showVideoOnLoad__ - (Optional) Whether to show the help video when a page is loaded. Default: false.
+
+__showImport__ - (Optional) Whether to enable import in the navigation bar options menu. Default: false.
+
+__showExport__ - (Optional) Whether to enable export in the navigation bar options menu and in the options menu for all visualizations. Default: true.
+
+__translationKeys__ - (Optional) An object containing pairs of translation API names to an API key. The following APIs are currently supported:
+
+* __google__
+
+<a id="userAleOptions"></a>
+# User-ALE Options
+__loggingUrl__ - (Optional) The url of the User-ALE logging server. Default: `http://192.168.1.100`
+
+__toolName__ - (Optional) The name of your tool. Default: Neon Dashboard
+
+__toolVersion__ - (Optional) The version of your tool. No default.
+
+__elementGroups__ - (Optional) List of element groups used. Default:
+
+```JSON
+[
+	"top",
+	"map_group",
+	"table_group",
+	"chart_group",
+	"query_group",
+	"graph_group"
+]
+```
+
+__workerUrl__ - (Optional) File location of the User-ALE worker file. Default: lib/user-ale/js/userale-worker.js
+
+__debug__ - (Optional) Whether to log messages to the console. Default: false.
+
+__sendLogs__ - (Optional) Whether to send logs to the __loggingUrl__ .Default: false.
+
+<a id="openCpuOptions"></a>
+# OpenCPU Options
+__enableOpenCpu__ - (Optional) Whether to enable OpenCPU. Default: false.
+
+__enableLogging__ - (Optional) Whether to enable logging. Default: false.
+
+__useAlerts__ - (Optional) Whether to use alerts. Default: false.
+
+__enableAnomalyDetection__ - (Optional) Whether to enable anomaly detection. Default: false.
+
+__enableStl2__ - (Optional) Whether to enable STL2 . Default: false.
+
+__enableMmpp__ - (Optional) Whether to enable MMPP. Default: false.
+
+__url__ - The OpenCPU url.
+
+<a id="digOptions"></a>
+# DIG Options
+__enabled__ - (Optional) Whether to enable linking to an external DIG application. Default: false.
+
+__server__ - Base url of the DIG server.
+
+__count_by__ - (Optional) Object of configuration options for the Aggregation Table with the following properties:
+
+* __name__: Name of the application
+* __image__: Location of an image to display in the UI
+* __url__: Path to specific url to use.  Example: "SERVER/list" (where SERVER is the __server__).
+* __args__: List of two objects containing arguments to pass along to the server (shown below). __name__ is a field name passed from the Aggregation Table. __value__ is either FIELD or VALUE to represent whether a field or data value should be inserted there.
+```JSON
+"args": [{
+    "name": "field",
+    "value": "FIELD"
+}, {
+    "name": "value",
+    "value": "VALUE"
+}]
+```
+
+
+
+__data_table__ - (Optional) Object of configuration options for the Data Table with the following properties:
+
+* __name__: Name of the application
+* __image__: Location of an image to display in the UI
+* __url__: Path to specific url to use.  Example: "SERVER/list" (where SERVER is the __server__).
+* __args__: List containing an object that holds an argument to pass to the server (shown below). __name__ is a field name passed from the Data Table. Available options are: id. __value__ is VALUE to represent that a data value should be inserted there.
+```JSON
+"args": [{
+    "name": "id",
+    "value": "VALUE"
+}]
+```
+
+<a id="helpOptions"></a>
+# Help Options
+__guide__ - (Optional) File location of a guide to link to in the navigation bar help menu.
+
+__video__ - (Optional) Location of a video to link to in the navigation bar help menu.
+
+<a id="fileOptions"></a>
+# File Options
+__datasets__ - (Optional) List of JSON file locations containing an object with a __dataset__ property that has the same options as [__Dataset Object Options__](#datasetObjectOptions).
+
+__layouts__ - (Optional) List of JSON file locations containing other layouts. Each file has the following properties:
+
+* __name__: The name of the layout
+* __layout__: List of visualization objects with the same properties as [__Visualization Object Options__](#visualizationObjectOptions). Example:
+
+```JSON
+{
+    "name": "earthquakes",
+    "layout": [{
+        "sizeX": 2,
+        "sizeY": 2,
+        "type": "timeline-selector",
+        "bindings": {
+            "bind-date-field": "'time'"
+        }
+    }, {
+        "sizeX": 4,
+        "sizeY": 2,
+        "type": "query-results-table"
+    }]
+}
+```
