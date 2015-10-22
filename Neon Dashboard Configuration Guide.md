@@ -40,7 +40,7 @@ __userale__ - (Optional) Properties for logging user interaction through Draper 
 
 For more information about the User-ALE library, visit their [GitHub Page](https://github.com/draperlaboratory/user-ale).
 
-__opencpu__ - (Optional) Properties for adding behavior from the Neon OpenCPU library to the Timeline.  See [__OpenCPU Options__](#open-cpu-options) for details. 
+__opencpu__ - (Optional) Properties for adding behavior from the Neon OpenCPU library to the Timeline.  See [__OpenCPU Options__](#open-cpu-options) for details.
 
 For more information about OpenCPU, visit their [website](https://www.opencpu.org/).
 
@@ -49,7 +49,7 @@ __dig__ - (Optional) Properties for linking the Neon Dashboard to an external DI
 For more information about DIG, visit their [GitHub Page](https://github.com/NextCenturyCorporation/dig).
 
 __help__ - (Optional) Location paths to guides and videos to link to in the navigation bar help menu. See [__Help Options__](#help-options) for details.
- 
+
 __files__ - (Optional) File paths to other configuration files containing additional datasets and layouts.  This option is available for users who want to save datasets and/or layouts in files separate from the config.json file.  See [__File Options__](#file-options) for details.
 
 # Dataset Object Options
@@ -95,7 +95,7 @@ Example:
     },
     "mapLayers": [{
         "name": "Earthquakes Points",
-		"database": "test",
+        "database": "test",
         "table": "earthquakes",
         "type": "points",
         "active":  true,
@@ -168,7 +168,7 @@ __mapLayers__ - An array of map layer objects for the Map visualization each wit
 * __nodeDefaultColor__
 * __lineDefaultColor__
 
-See [__Map Layer Object Options__](#mapLayer-object-options) for details.
+See [__Map Layer Object Options__](#map-layer-object-options) for details.
 
 __mapConfig__ - (Optional) Configuration options for the Map visualization with the following properties:
 
@@ -256,7 +256,9 @@ __mappings__ - (Optional) A mapping of specific configuration properties to fiel
 * __newsfeed_name__ - A name for the news feed used by the News Feed and Graph.
 * __newsfeed_type__ - The type of news feed used by the News Feed and Graph.
 * __newsfeed_text__ - The text field used by the Graph.
-* __allCoordinates__ - All coordinate fields used by the Map.
+* __allCoordinates__ - A list of objects containing mappings of all coordinate fields used by the map upon row selection in the Data Table. Each mapping has the following properties:
+    * __latitude__ - A latitude field
+    * __longitude__ - A longitude field
 
 __enableRowSelection__ - (Optional) Whether selecting a row in the Data Table results in a new point to be added to the Map that displays the location. Default: false.
 
@@ -343,16 +345,16 @@ __colorMaps__ - (Optional) A list of objects containing color mappings for speci
 
 ```JSON
 "options": {
-	"colorMaps": {
-		"myDatabase": {
-			"myTable": {
-				"myField": {
-					"fieldA": "#123456",
-					"fieldB": "#654321"
-				}
-			}
-		}
-	}
+    "colorMaps": {
+        "myDatabase": {
+            "myTable": {
+                "myField": {
+                    "fieldA": "#123456",
+                    "fieldB": "#654321"
+                }
+            }
+        }
+    }
 }
 ```
 
@@ -495,12 +497,12 @@ __elementGroups__ - (Optional) List of element groups used. Default:
 
 ```JSON
 [
-	"top",
-	"map_group",
-	"table_group",
-	"chart_group",
-	"query_group",
-	"graph_group"
+    "top",
+    "map_group",
+    "table_group",
+    "chart_group",
+    "query_group",
+    "graph_group"
 ]
 ```
 
