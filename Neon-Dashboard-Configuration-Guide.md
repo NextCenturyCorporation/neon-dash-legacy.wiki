@@ -17,7 +17,7 @@ __datasets__ - An array of dataset objects representing datasets available throu
 * __linkyConfig__
 * __options__
 
-See [__Dataset Object Options__](#dataset-object-options) for details.
+Please see [__Dataset Object Options__](#dataset-object-options) for details.
 
 __layouts__ - An object containg names of visualization layouts each mapped to an array of visualization objects. These define the structure, orientation, and default options for visualizations in a dashboard. Layouts here are available for the objects in the __datasets__ property. Each visualization object has the following properties:
 
@@ -30,25 +30,25 @@ __layouts__ - An object containg names of visualization layouts each mapped to a
 * __minSizeY__
 * __bindings__
 
-See [__Visualization Object Options__](#visualization-object-options) for details.
+Please see [__Visualization Object Options__](#visualization-object-options) for details.
 
-__visualizations__ - An array of visualization objects representing visualizations available through the "Add Visualization" button in the navigation bar. See [__Visualization Object Options__](#visualization-object-options) for details.
+__visualizations__ - An array of visualization objects representing visualizations available through the "Add Visualization" button in the navigation bar. Please see [__Visualization Object Options__](#visualization-object-options) for details.
 
-__dashboard__ - (Optional) Miscellaneous properties. See [__Dashboard Options__](#dashboard-options) for details.
+__dashboard__ - (Optional) Miscellaneous properties. Please see [__Dashboard Options__](#dashboard-options) for details.
 
-__externalServices__ - (Optional) Properties for linking the Neon Dashboard to external applications through web-intents-like services.  See [__External Services Options__](#external-services-options) for details.
+__externalServices__ - (Optional) Properties for linking the Neon Dashboard to external applications through web-intents-like services.  Please see [__External Services Options__](#external-services-options) for details.
 
-__userale__ - (Optional) Properties for logging user interaction through Draper Laboratory's User-ALE library.  See [__User-ALE Options__](#user-ale-options) for details.
+__userale__ - (Optional) Properties for logging user interaction through Draper Laboratory's User-ALE library.  Please see [__User-ALE Options__](#user-ale-options) for details.
 
 For more information about the User-ALE library, visit their [GitHub Page](https://github.com/draperlaboratory/user-ale).
 
-__opencpu__ - (Optional) Properties for adding behavior from the Neon OpenCPU library to the Timeline.  See [__OpenCPU Options__](#open-cpu-options) for details.
+__opencpu__ - (Optional) Properties for adding behavior from the Neon OpenCPU library to the Timeline.  Please see [__OpenCPU Options__](#open-cpu-options) for details.
 
 For more information about OpenCPU, visit their [website](https://www.opencpu.org/).
 
-__help__ - (Optional) Location paths to guides and videos to link to in the navigation bar help menu. See [__Help Options__](#help-options) for details.
+__help__ - (Optional) Location paths to guides and videos to link to in the navigation bar help menu. Please see [__Help Options__](#help-options) for details.
 
-__files__ - (Optional) File paths to other configuration files containing additional datasets and layouts.  This option is available for users who want to save datasets and/or layouts in files separate from the config.json file.  See [__File Options__](#file-options) for details.
+__files__ - (Optional) File paths to other configuration files containing additional datasets and layouts.  This option is available for users who want to save datasets and/or layouts in files separate from the config.json file.  Please see [__File Options__](#file-options) for details.
 
 # Dataset Object Options
 Example:
@@ -127,7 +127,7 @@ __databases__ - An array of database objects each with the following properties:
 * __prettyName__
 * __tables__
 
-Databases will appear in dropdown boxes in the order they are listed. See [__Database Object Options__](#database-object-options) for details.
+Databases will appear in dropdown boxes in the order they are listed. Please see [__Database Object Options__](#database-object-options) for details.
 
 __relations__ - An array of relation objects. Each relation obect has one or more properties whose names each correspond to a database in the dataset ("database property"). Each database property is mapped to another object which has one or more properties whose names each correspond to a table in the database ("table property"). Each table property is mapped to the name of a field in that table. The primary use of this feature is to sync filters on like fields in different tables/collections.
 
@@ -172,13 +172,13 @@ __mapLayers__ - An array of map layer objects for the Map visualization each wit
 * __nodeDefaultColor__
 * __lineDefaultColor__
 
-See [__Map Layer Object Options__](#map-layer-object-options) for details.
+Please see [__Map Layer Object Options__](#map-layer-object-options) for details.
 
 __mapConfig__ - (Optional) Configuration options for the Map visualization with the following properties:
 
 * __bounds__
 
-See [__Map Configuration Options__](#map-configuration-options) for details.
+Please see [__Map Configuration Options__](#map-configuration-options) for details.
 
 __linkyConfig__ - (Optional) Link configuration options for with the following properties:
 
@@ -187,7 +187,7 @@ __linkyConfig__ - (Optional) Link configuration options for with the following p
 * __urls__
 * __linkTo__
 
-See [__Linky Configuration Options__](#linky-configuration-options) for details.
+Please see [__Linky Configuration Options__](#linky-configuration-options) for details.
 
 __options__ - (Optional) Miscellaneous configuration options with the following properties:
 
@@ -195,7 +195,7 @@ __options__ - (Optional) Miscellaneous configuration options with the following 
 * __mapBaseLayer__
 * __checkForNullCoordinates__
 
-See [__Options Object Options__](#options-object-options) for details.
+Please see [__Options Object Options__](#options-object-options) for details.
 
 # Database Object Options
 __name__ - The name of the database.
@@ -210,7 +210,7 @@ __tables__ - An array of table/collection objects each with the following proper
 * __mappings__
 * __enableRowSelection__
 
-Tables will appear in dropdown boxes in the oreder they are listed. See [__Table Object Options__](#table-object-options) for details.
+Tables will appear in dropdown boxes in the oreder they are listed. Please see [__Table Object Options__](#table-object-options) for details.
 
 # Table Object Options
 __name__ - The name of the table.
@@ -223,7 +223,7 @@ __fields__ - (Optional) An array of field objects with the following properties:
 * __prettyName__
 * __hide__
 
-Fields will appear the the Data Table in the order they are listed. See [__Field Object Options__](#field-object-options) for details.
+Fields will appear the the Data Table in the order they are listed. Please see [__Field Object Options__](#field-object-options) for details.
 
 __mappings__ - (Optional) A mapping of specific configuration properties to field names. These fields will be used by any instance of the specified visualization unless that instance has an overriding field data binding. The following properties are available:
 
@@ -631,8 +631,8 @@ Each table can specify the Neon mappings for its own columns; please see [__Tabl
 * __startDate__ - Derived from __date__
 * __endDate__ - Derived from __date__
 * __minLat__ - Derived from __latitude__
-* __minLon__ - Derived from __latitude__
-* __maxLat__ - Derived from __longitude__
+* __maxLat__ - Derived from __latitude__
+* __minLon__ - Derived from __longitude__
 * __maxLon__ - Derived from __longitude__
 
 # User-ALE Options
