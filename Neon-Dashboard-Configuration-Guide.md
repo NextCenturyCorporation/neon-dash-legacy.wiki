@@ -36,6 +36,8 @@ __visualizations__ - An array of visualization objects representing visualizatio
 
 __dashboard__ - (Optional) Miscellaneous properties. See [__Dashboard Options__](#dashboard-options) for details.
 
+__externalServices__ - (Optional) Properties for linking the Neon Dashboard to external applications through web-intents-like services.  See [__External Services Options__](#external-services-options) for details.
+
 __userale__ - (Optional) Properties for logging user interaction through Draper Laboratory's User-ALE library.  See [__User-ALE Options__](#user-ale-options) for details.
 
 For more information about the User-ALE library, visit their [GitHub Page](https://github.com/draperlaboratory/user-ale).
@@ -43,10 +45,6 @@ For more information about the User-ALE library, visit their [GitHub Page](https
 __opencpu__ - (Optional) Properties for adding behavior from the Neon OpenCPU library to the Timeline.  See [__OpenCPU Options__](#open-cpu-options) for details.
 
 For more information about OpenCPU, visit their [website](https://www.opencpu.org/).
-
-__dig__ - (Optional) Properties for linking the Neon Dashboard to an external DIG application.  See [__DIG Options__](#dig-options) for details.
-
-For more information about DIG, visit their [GitHub Page](https://github.com/NextCenturyCorporation/dig).
 
 __help__ - (Optional) Location paths to guides and videos to link to in the navigation bar help menu. See [__Help Options__](#help-options) for details.
 
@@ -56,56 +54,58 @@ __files__ - (Optional) File paths to other configuration files containing additi
 Example:
 
 ```JSON
-"datasets": [{
-    "name": "Earthquakes",
-    "datastore": "mongo",
-    "hostname": "localhost",
-    "layout": "default",
-    "databases": [{
-        "name": "test",
-        "prettyName": "Default DB",
-        "tables": [{
-            "name": "earthquakes",
-            "prettyName": "Earthquakes",
-            "fields": [{
-                "columnName": "_id",
-                "hide": true
-            }],
-            "mappings": {
-                "date": "time",
-                "latitude": "latitude",
-                "longitude": "longitude",
-                "line_category": "type",
-                "bar_x_axis": "net",
-                "y_axis": "mag",
-                "color_by": "magType",
-                "size_by": "mag",
-                "sort_by": "time",
-                "count_by": "net"
+{
+    "datasets": [{
+        "name": "Earthquakes",
+        "datastore": "mongo",
+        "hostname": "localhost",
+        "layout": "default",
+        "databases": [{
+            "name": "test",
+            "prettyName": "Default DB",
+            "tables": [{
+                "name": "earthquakes",
+                "prettyName": "Earthquakes",
+                "fields": [{
+                    "columnName": "_id",
+                    "hide": true
+                }],
+                "mappings": {
+                    "date": "time",
+                    "latitude": "latitude",
+                    "longitude": "longitude",
+                    "line_category": "type",
+                    "bar_x_axis": "net",
+                    "y_axis": "mag",
+                    "color_by": "magType",
+                    "size_by": "mag",
+                    "sort_by": "time",
+                    "count_by": "net"
+                }
+            }]
+        }],
+        "mapConfig": {
+            "bounds" : {
+                "left": -180,
+                "bottom": -90,
+                "right": 180,
+                "top": 90
             }
+        },
+        "mapLayers": [{
+            "name": "Earthquakes Points",
+            "database": "test",
+            "table": "earthquakes",
+            "type": "points",
+            "active":  true,
+            "limit": 5000,
+            "latitudeMapping": "latitude",
+            "longitudeMapping": "longitude",
+            "colorBy": "magType",
+            "sizeBy": "mag"
         }]
-    }],
-    "mapConfig": {
-        "bounds" : {
-            "left": -180,
-            "bottom": -90,
-            "right": 180,
-            "top": 90
-        }
-    },
-    "mapLayers": [{
-        "name": "Earthquakes Points",
-        "database": "test",
-        "table": "earthquakes",
-        "type": "points",
-        "active":  true,
-        "limit": 5000,
-        "latitudeMapping": "latitude",
-        "longitudeMapping": "longitude",
-        "colorBy": "magType",
-        "sizeBy": "mag"
     }]
-}]
+}
 ```
 __name__ - A label for the dataset displayed in the UI.
 
@@ -133,15 +133,19 @@ __relations__ - An array of relation objects. Each relation obect has one or mor
 
 Example:
 ```JSON
-"relations": [{
-    "database1": {
-        "tableA": "fieldX",
-        "tableB": "fieldY"
-    } ,
-    "database2": {
-        "tableC": "fieldZ"
-    }
-}]
+{
+    "datasets": [{
+        "relations": [{
+            "database1": {
+                "tableA": "fieldX",
+                "tableB": "fieldY"
+            } ,
+            "database2": {
+                "tableC": "fieldZ"
+            }
+        }]
+    }]
+}
 ```
 For more information about relations, please see the [Neon Dashboard User's Guide](https://github.com/NextCenturyCorporation/neon-gtd/wiki/Neon-GTD-User-Guide).
 
@@ -344,17 +348,21 @@ Default: twitter
 __colorMaps__ - (Optional) A list of objects containing color mappings for specific fields in a database. Each item contains a database name with an object containing table names. Each table name contains a list of fields in that table with a list of field values to colors. These values will be used to color points in the map on the points layer if the field is defined in __colorBy__ with the correct database and table name. Any missing field values will use the __defaultColor__ property. Example:
 
 ```JSON
-"options": {
-    "colorMaps": {
-        "myDatabase": {
-            "myTable": {
-                "myField": {
-                    "fieldA": "#123456",
-                    "fieldB": "#654321"
+{
+    "datasets": [{
+        "options": {
+            "colorMaps": {
+                "myDatabase": {
+                    "myTable": {
+                        "myField": {
+                            "fieldA": "#123456",
+                            "fieldB": "#654321"
+                        }
+                    }
                 }
             }
         }
-    }
+    }]
 }
 ```
 
@@ -486,6 +494,147 @@ __translationKeys__ - (Optional) An object containing pairs of translation API n
 
 * __google__
 
+# External Services Options
+Example:
+```JSON
+{
+    "externalServices": {
+        "configList": ["./config/services.json", "http://1.2.3.4:8080/config"],
+        "imageDirectory": "./images",
+        "fileProperties": {
+            "url": "url",
+            "name": "name",
+            "image": "image",
+            "services": "services"
+        },
+        "servicesMappings": {
+            "bounds": "geobounds",
+            "date": "daterange",
+            "point": "geoloc",
+            "tags": "hashtag",
+            "custom_number_1": "id",
+            "custom_string_1": "user"
+        },
+        "argsMappings": {
+            "bounds": {
+                "geobounds": {
+                    "lat0": "minLat",
+                    "long0": "minLon",
+                    "lat1": "maxLat",
+                    "long1": "maxLon"
+                }
+            },
+            "date": {
+                "daterange": {
+                    "start": "startDate",
+                    "end": "endDate"
+                }
+            },
+            "point": {
+                "geoloc": {
+                    "lat": "latitude",
+                    "long": "longitude"
+                }
+            },
+            "tags": {
+                "hashtag": "tags"
+            },
+            "custom_number_1": {
+                "id": "custom_number_1"
+            },
+            "custom_string_1": {
+                "user": "custom_string_1"
+            }
+        }
+    }
+}
+```
+
+__configList__ - The list of JSON configuration objects that contain registries of external intents-like services.  These objects can either be read from JSON files available through a local or remote web server or be returned in responses from HTTP requests.
+
+__imageDirectory__ - The directory containing the images for the applications used in the links.  This directory can be located on either a local or remote web server.
+
+__fileProperties__ - (Optional) An object containing the names of specific properties used for the applications in the JSON configuration:
+
+* __url__: The name of the URL field containing the base URL of the application.  Default:  url
+* __name__: The name of the application.  Default:  name
+* __image__: The name of the image field containing the image for the application.  Default:  image
+* __services__: The name of the object containing the list of available services for the application.
+ 
+Example JSON configuration object for external services:
+```JSON
+{
+  "Google Maps": {
+    "url": "https://www.google.com/maps",
+    "name": "Google Maps",
+    "image": "google-maps.png",
+    "services": {
+      "geoloc": "@{{geoloc.lat}},{{geoloc.long}},12z",
+      "geobounds": "@{{geobounds.lat0}},{{geobounds.long0}},12z"
+    }
+  },
+  "Twitter": {
+    "url": "https://twitter.com",
+    "name": "Twitter",
+    "image": "twitter.png",
+    "services": {
+      "hashtag": "hashtag/{{hashtag}}",
+      "user": "{{user}}"
+    }
+  },
+  "My Application": {
+    "url": "http://my-application",
+    "name": "My Application",
+    "image": "my-application.png",
+    "services": {
+      "daterange": "?date={{daterange.start}},{{daterange.end}}",
+      "geoloc": "?location={{geoloc.lat}},{{geoloc.long}}",
+      "geobounds": "?bounds={{geobounds.lat0}},{{geobounds.long0}},{{geobounds.lat1}},{{geobounds.long1}}",
+      "hashtag": "?hashtag={{hashtag}}",
+      "id": "?id={{id}}",
+      "user": "?user={{user}}"
+    },
+  }
+}
+```
+
+__servicesMappings__ - An object containing Neon mappings and their equivalents from the "services" in the JSON configuration.  Note that multiple Neon mappings can refer to the same service.
+
+__argsMappings__ - An object containing Neon mappings and the data expected by their equivalents from the "services" in the JSON configuration.  The data may be an object containing the service argument and its equivalent Neon mapping:
+```JSON
+{
+    "externalServices": {
+        "argsMappings": {
+            "tags": {
+                "hashtag": "tags"
+            }
+        }
+    }
+}
+```
+Alternatively, the data may be an object containing the service argument and another object containing properties of the service argument and their equivalent Neon mappings:
+```JSON
+{
+    "externalServices": {
+        "argsMappings": {
+            "date": {
+                "daterange": {
+                    "start": "startDate",
+                    "end": "endDate"
+                }
+            }
+        }
+    }
+}
+```
+Each table can specify the Neon mappings for its own columns; please see [__Table Object Options__](#table-object-options) for details.  The following mappings are automatically derived from other Neon mappings and thus do not have to be specified in the Neon configuration file:
+* __startDate__ - Derived from __date__
+* __endDate__ - Derived from __date__
+* __minLat__ - Derived from __latitude__
+* __minLon__ - Derived from __latitude__
+* __maxLat__ - Derived from __longitude__
+* __maxLon__ - Derived from __longitude__
+
 # User-ALE Options
 __loggingUrl__ - (Optional) The url of the User-ALE logging server. Default: `http://192.168.1.100`
 
@@ -526,42 +675,6 @@ __enableStl2__ - (Optional) Whether to enable STL2 . Default: false.
 __enableMmpp__ - (Optional) Whether to enable MMPP. Default: false.
 
 __url__ - The OpenCPU url.
-
-# DIG Options
-__enabled__ - (Optional) Whether to enable linking to an external DIG application. Default: false.
-
-__server__ - Base url of the DIG server.
-
-__count_by__ - (Optional) Object of configuration options for the Aggregation Table with the following properties:
-
-* __name__: Name of the application
-* __image__: Location of an image to display in the UI
-* __url__: Path to specific url to use.  Example: "SERVER/list" (where SERVER is the __server__).
-* __args__: List of two objects containing arguments to pass along to the server (shown below). __name__ is a field name passed from the Aggregation Table. __value__ is either FIELD or VALUE to represent whether a field or data value should be inserted there.
-```JSON
-"args": [{
-    "name": "field",
-    "value": "FIELD"
-}, {
-    "name": "value",
-    "value": "VALUE"
-}]
-```
-
-
-
-__data_table__ - (Optional) Object of configuration options for the Data Table with the following properties:
-
-* __name__: Name of the application
-* __image__: Location of an image to display in the UI
-* __url__: Path to specific url to use.  Example: "SERVER/list" (where SERVER is the __server__).
-* __args__: List containing an object that holds an argument to pass to the server (shown below). __name__ is a field name passed from the Data Table. Available options are: id. __value__ is VALUE to represent that a data value should be inserted there.
-```JSON
-"args": [{
-    "name": "id",
-    "value": "VALUE"
-}]
-```
 
 # Help Options
 __guide__ - (Optional) File location of a guide to link to in the navigation bar help menu.
