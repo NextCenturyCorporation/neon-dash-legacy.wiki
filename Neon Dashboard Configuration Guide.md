@@ -13,6 +13,7 @@ __datasets__ - An array of dataset objects representing datasets available throu
 * __databases__
 * __relations__
 * __mapLayers__
+* __lineCharts__
 * __mapConfig__
 * __linkyConfig__
 * __options__
@@ -170,6 +171,19 @@ __mapLayers__ - An array of map layer objects for the Map visualization each wit
 
 See [__Map Layer Object Options__](#map-layer-object-options) for details.
 
+__lineCharts__ - An object that maps line chart visualization names to line chart configuration options with the following properties:
+
+* __database__
+* __table__
+* __active__
+* __name__
+* __xAxis__
+* __aggregation__
+* __yAxis__
+* __category__
+
+See [__Line Chart Object Options__](#line-chart-object-options) for details.
+
 __mapConfig__ - (Optional) Configuration options for the Map visualization with the following properties:
 
 * __bounds__
@@ -325,6 +339,66 @@ __nodeDefaultColor__ - (Optional) The default node color used on a nodes layer.
 
 __lineDefaultColor__ - (Optional) The default line color used on a nodes layer.
 
+# Line Chart Object Options
+Example:
+
+```JSON
+"lineCharts": {
+    "lineChart1": [
+        {
+            "database": "test",
+            "table": "earthquakes",
+            "active":  true,
+            "name": "Quakes",
+            "xAxis": "time",
+            "aggregation": "sum",
+            yAxis": "mag",
+            "category": "magType"
+        },{
+            "database": "test",
+            "table": "twitter",
+            "active":  false,
+            "name": "twitter",
+            "xAxis": "created_at",
+            "aggregation": "count"
+        }
+    ],
+    "lineChart2": [
+        {
+            "database": "test",
+            "table": "earthquakes",
+            "active":  false,
+            "name": "Earthquakes",
+            "xAxis": "time",
+            "aggregation": "count",
+            "category": "magType"
+        }
+    ]
+}
+```
+
+__database__ - The name of the database.
+
+__table__ - The name of the table.
+
+__active__ - (Optional) Whether filtering on this line chart starts enabled. Filtering on line charts can be enabled or disabled through a Line Chart visualization options menu. If false, a line chart won't affect other visualization's filters. Default: true.
+
+__name__ - (Optional) A label for the line chart displayed in the UI. Default: The map layer __table__.
+
+__xAxis__ - The name of the x-axis field used to draw the line chart.
+
+__aggregation__ - The line chart aggregation type. Options:
+
+* count
+* sum
+* average
+* minium
+* maximum
+
+__yAxis__ - The line chart y-axis field used to draw the line chart. This field is optional if the __aggregation__ is "count".
+
+__category__ - (Optional) The category field used to draw groups on the line chart.
+
 # Linky Configuration Options
 __mentions__ - (Optional) Whether mentions should be linked. Default: false.
 
@@ -444,13 +518,14 @@ The following bindings are available:
 * __bind-color-field__ - The color field
 * __bind-group-fields__ - A string of group fields separated by a comma
 * __bind-selected-groups__ - A string of selected group fields separated by a comma
+* __bind-config__ - A lineCharts object name containing an array of line chart configuration options.
 
-All visualizations except the Filter Builder, Graph, Gantt Chart, and Map use the __bind-database__ and __bind-table__ bindings and all visualizations except the Filter Builder Gantt Chart, and Map use the __bind-title__ binding. The following visualizations use the listed bindings:
+All visualizations except the Filter Builder, Graph, Gantt Chart, Line Chart, and Map use the __bind-database__ and __bind-table__ bindings and all visualizations except the Filter Builder Gantt Chart, Line Chart, and Map use the __bind-title__ binding. The following visualizations use the listed bindings:
 
 * Timeline: __bind-date-field__, __bind-granularity__
 * Ops Clock: __bind-date-field__
 * Text Cloud: __bind-tag-field__
-* Line Chart: __bind-date-field__, __bind-y-axis-field__, __bind-category-field__, __bind-aggregation-field__, __bind-granularity__
+* Line Chart: __bind-config__, __bind-granularity__
 * Bar Chart: __bind-x-axis-field__, __bind-y-axis-field__, __bind-aggregation-field__
 * Aggregation table: __bind-count-field__, __bind-aggregation__, __bind-aggregation-field__
 * Graph: __bind-feed-name__, __bind-feed-type__
