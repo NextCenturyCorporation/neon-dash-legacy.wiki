@@ -356,7 +356,7 @@ Example:
             "name": "Quakes",
             "xAxis": "time",
             "aggregation": "sum",
-            yAxis": "mag",
+            "yAxis": "mag",
             "category": "magType"
         },{
             "database": "test",
