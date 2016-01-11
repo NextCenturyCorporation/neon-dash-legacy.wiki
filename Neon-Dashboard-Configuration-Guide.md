@@ -186,7 +186,7 @@ __lineCharts__ - An object that maps line chart visualization names to line char
 * __yAxis__
 * __category__
 
-See [__Line Chart Object Options__](#line-chart-object-options) for details.
+Please see [__Line Chart Object Options__](#line-chart-object-options) for details.
 
 __mapConfig__ - (Optional) Configuration options for the Map visualization with the following properties:
 
@@ -635,7 +635,7 @@ __fileProperties__ - (Optional) An object containing the names of specific prope
 * __name__: The name of the application.  Default:  name
 * __image__: The name of the image field containing the image for the application.  Default:  image
 * __services__: The name of the object containing the list of available services for the application.
- 
+
 Example JSON configuration object for external services:
 ```JSON
 {
