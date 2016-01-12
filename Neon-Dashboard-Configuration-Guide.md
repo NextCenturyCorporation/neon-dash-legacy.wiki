@@ -335,9 +335,9 @@ __targetMapping__ - (Optional) The name of the target field used on a node layer
 
 __weightMapping__ - (Optional) The name of the weight field used on a node layer to determine the size of the nodes and lines. Default: wgt.
 
-__nodeColor__ - (Optional) The name of the field contained in both __sourceMapping__ and __targetMapping__ that is used on a node layer to color nodes by.
+__nodeColorBy__ - (Optional) The name of the field contained in both __sourceMapping__ and __targetMapping__ that is used on a node layer to color nodes by.
 
-__lineColor__ - (Optional) The name of the field used on a node layer to color lines by.
+__lineColorBy__ - (Optional) The name of the field used on a node layer to color lines by.
 
 __nodeDefaultColor__ - (Optional) The default node color used on a nodes layer.
 
