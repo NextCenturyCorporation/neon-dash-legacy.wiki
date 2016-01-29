@@ -51,6 +51,8 @@ __help__ - (Optional) Location paths to guides and videos to link to in the navi
 
 __files__ - (Optional) File paths to other configuration files containing additional datasets and layouts.  This option is available for users who want to save datasets and/or layouts in files separate from the config.json file.  Please see [__File Options__](#file-options) for details.
 
+__theme__ - (Optional) The starting dashboard theme.  Options:  light-green, dark-green.  Default:  light-green.
+
 # Dataset Object Options
 Example:
 
@@ -85,26 +87,42 @@ Example:
                 }
             }]
         }],
+        "lineCharts": {
+            "myLineChart1" : [{
+                "name": "Earthquake Magnitude over Time",
+                "database": "test",
+                "table": "earthquakes",
+                "xAxis": "time",
+                "yAxis": "mag",
+                "aggregation": "sum",
+                "category": "net",
+                "active": true
+            }]
+        },
         "mapConfig": {
-            "bounds" : {
-                "left": -180,
-                "bottom": -90,
-                "right": 180,
-                "top": 90
+            "myMap1": {
+                "bounds" : {
+                    "left": -180,
+                    "bottom": -90,
+                    "right": 180,
+                    "top": 90
+                }
             }
         },
-        "mapLayers": [{
-            "name": "Earthquakes Points",
-            "database": "test",
-            "table": "earthquakes",
-            "type": "points",
-            "active":  true,
-            "limit": 5000,
-            "latitudeMapping": "latitude",
-            "longitudeMapping": "longitude",
-            "colorBy": "magType",
-            "sizeBy": "mag"
-        }]
+        "mapLayers": {
+            "myMap1": [{
+                "name": "Earthquakes Points",
+                "database": "test",
+                "table": "earthquakes",
+                "type": "points",
+                "limit": 5000,
+                "latitudeMapping": "latitude",
+                "longitudeMapping": "longitude",
+                "colorBy": "magType",
+                "sizeBy": "mag",
+                "active":  true
+            }]
+        }
     }]
 }
 ```
@@ -150,7 +168,7 @@ Example:
 ```
 For more information about relations, please see the [Neon Dashboard User's Guide](https://github.com/NextCenturyCorporation/neon-gtd/wiki/Neon-GTD-User-Guide).
 
-__mapLayers__ - An array of map layer objects for the Map visualization each with the following properties:
+__mapLayers__ - An object that maps Map visualization names to arrays of map layer configuration objects each with the following properties:
 
 * __name__
 * __database__
@@ -175,7 +193,7 @@ __mapLayers__ - An array of map layer objects for the Map visualization each wit
 
 Please see [__Map Layer Object Options__](#map-layer-object-options) for details.
 
-__lineCharts__ - An object that maps line chart visualization names to line chart configuration options with the following properties:
+__lineCharts__ - An object that maps Line Chart visualization names to arrays of line chart configuration objects each with the following properties:
 
 * __database__
 * __table__
@@ -188,7 +206,7 @@ __lineCharts__ - An object that maps line chart visualization names to line char
 
 Please see [__Line Chart Object Options__](#line-chart-object-options) for details.
 
-__mapConfig__ - (Optional) Configuration options for the Map visualization with the following properties:
+__mapConfig__ - (Optional) An object that maps Map visualization names to configuration options each with the following properties:
 
 * __bounds__
 
@@ -471,19 +489,20 @@ __icon__ - (Optional) The file path to the icon for the visualization displayed 
 
 __type__ - The type of visualization:
 
-* __filter-builder__ - A Filter Builder
-* __query-results-table__ – A Data Table
-* __timeline-selector__ – A Timeline
-* __map__ – A Map
-* __circular-heat-form__ – An Ops Clock
-* __linechart__ – A Line Chart
+* __count-by__ – An Aggregation Table
 * __barchart__ – A Bar Chart
+* __query-results-table__ – A Data Table
+* __gantt-chart__ - A Gantt Chart
+* __filter-builder__ - A Filter Builder
+* __linechart__ – A Line Chart
+* __map__ – A Map
+* __directed-graph__ - A Network Graph
+* __newsfeed__ - A News Feed
+* __circular-heat-form__ – An Ops Clock
+* __plotly-graph__ – A Scatter Plot
 * __sunburst__ – A Suburst Chart
 * __tag-cloud__ – A Text Cloud
-* __count-by__ – An Aggregation Table
-* __directed-graph__ - A Graph
-* __newsfeed__ - A News Feed
-* __gantt-chart__ - A Gantt Chart
+* __timeline-selector__ – A Timeline
 
 __sizeX__ - The starting width of the visualization. By default, the width is divided into 6 columns. Therefore, a visualization with a __sizeX__ of 2 would have a width of 1/3rd of the screen.
 
@@ -497,48 +516,51 @@ __bindings__ - (Optional) The data bindings used by the visualization. Whenever 
 
 The following bindings are available:
 
-* __bind-title__ -The title displayed in the UI for the visualization
-* __bind-database__ -The database
+* __bind-title__ - The title displayed in the UI for the visualization
+* __bind-database__ - The database
 * __bind-table__ - The table
 * __bind-date-field__ - The date field
-* __bind-tag-field__ - The tag field
-* __bind-x-axis-field__ - The x-axis field
-* __bind-y-axis-field__ - The x-axis field
-* __bind-category-field__ - The group field
-* __bind-aggregation-field__ - In the Aggregation table, this is the secondary aggregation field. In all others, this is the aggregation type
-* __bind-count-field__ - The field used in the Aggregation Table
-* __override-start-date__ - The start date
-* __override-end-date__ - The end date
+* __bind-granularity__ - The date granularity for the Line Chart or Timeline
 * __bind-latitude-field__ - The latitude field
 * __bind-longitude-field__ - The longitude field
-* __bind-color-field__ - The field to color layers by
-* __bind-size-field__ - The field to size by
-* __bind-granularity__ - The granularity field
-* __bind-feed-name__ - A name for the news feed
-* __bind-feed-type__ - The type of news feed
-* __bind-head-field__ - The head field
-* __bind-name-field__ - The name field used in the News Feed
-* __bind-text-field__ - The text field used in the News Feed
-* __bind-aggregation__ - The aggregation type
-* __bind-row-title-field__ - The row title field
-* __bind-start-field__ - The start field
-* __bind-end-field__ - The end field
-* __bind-color-field__ - The color field
-* __bind-group-fields__ - A string of group fields separated by a comma
-* __bind-selected-groups__ - A string of selected group fields separated by a comma
-* __bind-config__ - A lineCharts object name containing an array of line chart configuration options.
+* __bind-x-axis-field__ - The x-axis field for the Bar Chart
+* __bind-y-axis-field__ - The y-axis field for the Bar Chart
+* __bind-group-field__ - The group field for the Aggregation Table
+* __bind-aggregation__ - The aggregation type for the Aggregation Table or Bar Chart
+* __bind-aggregation-field__ - The secondary aggregation field for the Aggregation Table
+* __bind-data-field__ - The data field for the Text Cloud
+* __bind-feed-name__ - A name for the News Feed
+* __bind-feed-type__ - The type for the News Feed
+* __bind-primary-title-field__ - The primary title field for the News Feed
+* __bind-secondary-title-field__ - The secondary title field for the News Feed
+* __bind-content-field__ - The content field for the News Feed
+* __bind-config__ - A name for a Line Chart or Map corresponding to its lineCharts or mapLayers configuration
+* __bind-start-field__ - The start field for the Gantt Chart
+* __bind-end-field__ - The end field for the Gantt Chart
+* __bind-color-field__ - The color field for the Gantt Chart
+* __bind-row-title-field__ - The row title field for the Gantt Chart
+* __bind-group-fields__ - A string of group fields separated by a comma for the Gantt Chart or Sunburst Chart
+* __bind-selected-groups__ - A string of selected group fields separated by a comma for the Gantt Chart
+* __override-start-date__ - The start date
+* __override-end-date__ - The end date
+* __bind-count-field__ - Deprecated.  Please use bind-group-field instead.
+* __bind-tag-field__ - Deprecated.  Please use bind-data-field instead.
+* __bind-head-field__ - Deprecated.  Please use bind-primary-title-field instead.
+* __bind-name-field__ - Deprecated.  Please use bind-secondary-title-field instead.
+* __bind-text-field__ - Deprecated.  Please use bind-content-field instead.
 
 All visualizations except the Filter Builder, Graph, Gantt Chart, Line Chart, and Map use the __bind-database__ and __bind-table__ bindings and all visualizations except the Filter Builder Gantt Chart, Line Chart, and Map use the __bind-title__ binding. The following visualizations use the listed bindings:
 
-* Timeline: __bind-date-field__, __bind-granularity__
-* Ops Clock: __bind-date-field__
-* Text Cloud: __bind-tag-field__
-* Line Chart: __bind-config__, __bind-granularity__
-* Bar Chart: __bind-x-axis-field__, __bind-y-axis-field__, __bind-aggregation-field__
-* Aggregation table: __bind-count-field__, __bind-aggregation__, __bind-aggregation-field__
-* Graph: __bind-feed-name__, __bind-feed-type__
-* News Feed: __bind-head-field__, __bind-name-field__, __bind-date-field__, __bind-text-field__, __bind-feed-name__, __bind-feed-type__
+* Aggregation table: __bind-group-field__, __bind-aggregation__, __bind-aggregation-field__
+* Bar Chart: __bind-x-axis-field__, __bind-y-axis-field__, __bind-aggregation__
 * Gantt Chart: __bind-row-title-field__, __bind-start-field__, __bind-end-field__, __bind-color-field__, __bind-group-fields__, __bind-selected-groups__
+* Line Chart: __bind-config__, __bind-granularity__
+* Map: __bind-config__
+* Network Graph: __bind-feed-name__, __bind-feed-type__
+* News Feed: __bind-head-field__, __bind-name-field__, __bind-date-field__, __bind-text-field__, __bind-feed-name__, __bind-feed-type__
+* Ops Clock: __bind-date-field__
+* Text Cloud: __bind-data-field__
+* Timeline: __bind-date-field__, __bind-granularity__
 
 # Dashboard Options
 __gridsterColumns__ - (Optional) The width of the Neon Dashboard in gridster units.  Default:  6.
@@ -555,7 +577,7 @@ __hideErrorNotifications__ - (Optional) Whether to hide the error notification p
 
 __hideHeaders__ - (Optional) Whether to hide the headers containing the table name and options menu for all visualizations.  Default:  false.
 
-__showFilterStatusTray__ - (Optional) Whether to show the filter status menu in the navigation bar. Default: false.
+__hideFilterStatusTray__ - (Optional) Whether to hide the filter status menu in the navigation bar. Default: false.
 
 __hideCloseButton__ - (Optional) Whether to hide the close button for all visualizations. Default: false.
 
