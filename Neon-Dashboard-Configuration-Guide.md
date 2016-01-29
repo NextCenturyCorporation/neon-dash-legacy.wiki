@@ -489,20 +489,20 @@ __icon__ - (Optional) The file path to the icon for the visualization displayed 
 
 __type__ - The type of visualization:
 
-* __count-by__ – An Aggregation Table
-* __barchart__ – A Bar Chart
-* __query-results-table__ – A Data Table
-* __gantt-chart__ - A Gantt Chart
-* __filter-builder__ - A Filter Builder
-* __linechart__ – A Line Chart
-* __map__ – A Map
-* __directed-graph__ - A Network Graph
-* __newsfeed__ - A News Feed
-* __circular-heat-form__ – An Ops Clock
-* __plotly-graph__ – A Scatter Plot
-* __sunburst__ – A Suburst Chart
-* __tag-cloud__ – A Text Cloud
-* __timeline-selector__ – A Timeline
+* Aggregation Table:  __count-by__
+* Bar Chart:  __barchart__
+* Data Table:  __query-results-table__
+* Gantt Chart:  __gantt-chart__
+* Filter Builder:  __filter-builder__
+* Line Chart:  __linechart__
+* Map:  __map__
+* Network Graph:  __directed-graph__
+* News Feed:  __newsfeed__
+* Ops Clock:  __circular-heat-form__
+* Scatter Plot:  __plotly-graph__
+* Suburst Chart:  __sunburst__
+* Text Cloud:  __tag-cloud__
+* Timeline:  __timeline-selector__
 
 __sizeX__ - The starting width of the visualization. By default, the width is divided into 6 columns. Therefore, a visualization with a __sizeX__ of 2 would have a width of 1/3rd of the screen.
 
@@ -529,8 +529,11 @@ The following bindings are available:
 * __bind-aggregation__ - The aggregation type for the Aggregation Table or Bar Chart
 * __bind-aggregation-field__ - The secondary aggregation field for the Aggregation Table
 * __bind-data-field__ - The data field for the Text Cloud
-* __bind-feed-name__ - A name for the News Feed
-* __bind-feed-type__ - The type for the News Feed
+* __bind-limit__ - The data record limit
+* __bind-filter-field__ - The unshared filter field
+* __bind-filter-value__ - The unshared filter value
+* __bind-feed-name__ - The name of the News Feed (for the Network Graph, the name of the News Feed to update with node selections)
+* __bind-feed-type__ - The type of the News Feed (for the Network Graph, the type of the News Feed to update with node selections)
 * __bind-primary-title-field__ - The primary title field for the News Feed
 * __bind-secondary-title-field__ - The secondary title field for the News Feed
 * __bind-content-field__ - The content field for the News Feed
@@ -543,23 +546,25 @@ The following bindings are available:
 * __bind-selected-groups__ - A string of selected group fields separated by a comma for the Gantt Chart
 * __override-start-date__ - The start date
 * __override-end-date__ - The end date
+* __graph-type__ - The type of Scatter Plot (scatter, heatmapScatter, histogramScatter)
 * __bind-count-field__ - Deprecated.  Please use bind-group-field instead.
 * __bind-tag-field__ - Deprecated.  Please use bind-data-field instead.
 * __bind-head-field__ - Deprecated.  Please use bind-primary-title-field instead.
 * __bind-name-field__ - Deprecated.  Please use bind-secondary-title-field instead.
 * __bind-text-field__ - Deprecated.  Please use bind-content-field instead.
 
-All visualizations except the Filter Builder, Graph, Gantt Chart, Line Chart, and Map use the __bind-database__ and __bind-table__ bindings and all visualizations except the Filter Builder Gantt Chart, Line Chart, and Map use the __bind-title__ binding. The following visualizations use the listed bindings:
+All visualizations except the Filter Builder, Gantt Chart, Line Chart, Map, and Network Graph use the __bind-database__ and __bind-table__ bindings.  All visualizations except the Filter Builder, Gantt Chart, Line Chart, and Map use the __bind-title__ binding.  The following visualizations use the listed bindings:
 
-* Aggregation table: __bind-group-field__, __bind-aggregation__, __bind-aggregation-field__
-* Bar Chart: __bind-x-axis-field__, __bind-y-axis-field__, __bind-aggregation__
+* Aggregation table: __bind-group-field__, __bind-aggregation__, __bind-aggregation-field__, __bind-filter-field__, __bind-filter-value__
+* Bar Chart: __bind-x-axis-field__, __bind-y-axis-field__, __bind-aggregation__, __bind-limit__
 * Gantt Chart: __bind-row-title-field__, __bind-start-field__, __bind-end-field__, __bind-color-field__, __bind-group-fields__, __bind-selected-groups__
 * Line Chart: __bind-config__, __bind-granularity__
 * Map: __bind-config__
 * Network Graph: __bind-feed-name__, __bind-feed-type__
-* News Feed: __bind-head-field__, __bind-name-field__, __bind-date-field__, __bind-text-field__, __bind-feed-name__, __bind-feed-type__
+* News Feed: __bind-date-field__, __bind-primary-title-field__, __bind-secondary-title-field__, __bind-content-field__, __bind-feed-name__, __bind-feed-type__, __bind-filter-field__, __bind-filter-value__
 * Ops Clock: __bind-date-field__
-* Text Cloud: __bind-data-field__
+* Scatter Plot: __graph-type__, __bind-x-axis-field__, __bind-y-axis-field__, __bind-limit__
+* Text Cloud: __bind-data-field__, __bind-filter-field__, __bind-filter-value__
 * Timeline: __bind-date-field__, __bind-granularity__
 
 # Dashboard Options
