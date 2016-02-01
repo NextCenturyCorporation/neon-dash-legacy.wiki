@@ -547,13 +547,16 @@ The following bindings are available:
 * __override-start-date__ - The start date
 * __override-end-date__ - The end date
 * __graph-type__ - The type of Scatter Plot (scatter, heatmapScatter, histogramScatter)
+* __bind-value-field__ - The field to use for the total value for the Sunburst Chart.
+* __bind-arc-value__ - The value to display of the last arc in the Suburst Chart. Options:
+count or total. Defaults to count.
 * __bind-count-field__ - Deprecated.  Please use bind-group-field instead.
 * __bind-tag-field__ - Deprecated.  Please use bind-data-field instead.
 * __bind-head-field__ - Deprecated.  Please use bind-primary-title-field instead.
 * __bind-name-field__ - Deprecated.  Please use bind-secondary-title-field instead.
 * __bind-text-field__ - Deprecated.  Please use bind-content-field instead.
 
-All visualizations except the Filter Builder, Gantt Chart, Line Chart, Map, and Network Graph use the __bind-database__ and __bind-table__ bindings.  All visualizations except the Filter Builder, Gantt Chart, Line Chart, and Map use the __bind-title__ binding.  The following visualizations use the listed bindings:
+All visualizations except the Filter Builder, Line Chart, Map, and Network Graph use the __bind-database__ and __bind-table__ bindings.  All visualizations except the Filter Builder, Gantt Chart, Line Chart, and Map use the __bind-title__ binding.  The following visualizations use the listed bindings:
 
 * Aggregation table: __bind-group-field__, __bind-aggregation__, __bind-aggregation-field__, __bind-filter-field__, __bind-filter-value__
 * Bar Chart: __bind-x-axis-field__, __bind-y-axis-field__, __bind-aggregation__, __bind-limit__
@@ -564,6 +567,7 @@ All visualizations except the Filter Builder, Gantt Chart, Line Chart, Map, and 
 * News Feed: __bind-date-field__, __bind-primary-title-field__, __bind-secondary-title-field__, __bind-content-field__, __bind-feed-name__, __bind-feed-type__, __bind-filter-field__, __bind-filter-value__
 * Ops Clock: __bind-date-field__
 * Scatter Plot: __graph-type__, __bind-x-axis-field__, __bind-y-axis-field__, __bind-limit__
+* Sunburst: __bind-group-fields__, __bind-value-field__, __bind-arc-value__
 * Text Cloud: __bind-data-field__, __bind-filter-field__, __bind-filter-value__
 * Timeline: __bind-date-field__, __bind-granularity__
 
