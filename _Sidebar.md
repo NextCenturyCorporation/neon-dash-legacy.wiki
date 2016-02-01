@@ -1,6 +1,7 @@
-## Table of Contents <br>
+## __Table of Contents__
 
-[[Home]]
---
-* [[Neon Dashboard Configuration Guide]]
-* [[Neon Dashboard User Guide]]
+__[[Home]]__
+
+__[[Neon Dashboard Configuration Guide]]__
+
+__[[Neon Dashboard User Guide]]__
