@@ -1,5 +1,27 @@
 # __Neon Dashboard Configuration Guide__
 
+## __Table of Contents__
+* [__Introduction__](#introduction)
+* [__Configuration File Options__](#configuration-file-options)
+* [__Dataset Object Options__](#dataset-object-options)
+* [__Database Object Options__](#database-object-options)
+* [__Table Object Options__](#table-object-options)
+* [__Field Object Options__](#field-object-options)
+* [__Map Configuration Options__](#map-configuration-options)
+* [__Map Layer Object Options__](#map-layer-object-options)
+* [__Line Chart Object Options__](#line-chart-object-options)
+* [__Linky Configuration Options__](#linky-configuration-options)
+* [__Option Object Options__](#option-object-options)
+* [__Visualization Object Options__](#visualization-object-options)
+* [__Dashboard Options__](#dashboard-options)
+* [__External Services Options__](#external-services-options)
+* [__User-ALE Options__](#user-ale-options)
+* [__OpenCPU Options__](#opencpu-options)
+* [__Help Options__](#help-options)
+* [__File Options__](#file-options)
+
+## __Introduction__
+
 To run the Neon Dashboard, create a JSON configuration file at __app/config/config.yaml__ or __app/config/config.json__.  If __config.yaml__ is present, __config.json__ will be ignored.
 
 Sample configuration files are available in the git repository at __app/config/sample.config.yaml__ and __app/config/sample.config.json__.
@@ -168,7 +190,7 @@ Example:
     }]
 }
 ```
-For more information about relations, please see the [Neon Dashboard User's Guide](https://github.com/NextCenturyCorporation/neon-gtd/wiki/Neon-GTD-User-Guide).
+For more information about relations, please see the [Neon Dashboard User Guide](https://github.com/NextCenturyCorporation/neon-gtd/wiki/Neon-Dashboard-User-Guide).
 
 __mapLayers__ - An object that maps Map visualization names to arrays of map layer configuration objects each with the following properties:
 
