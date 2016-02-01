@@ -1,5 +1,9 @@
 # __Neon Dashboard Configuration Guide__
 
+Version 1.1.5
+
+Created by the Next Century Development Team
+
 ## __Table of Contents__
 * [__Introduction__](#introduction)
 * [__Configuration File Options__](#configuration-file-options)
