@@ -2,10 +2,10 @@
 
 Version 1.1.5
 
-Created by the Next Century Development Team
+Created by the Next Century Neon Development Team
 
 ## __Table of Contents__
-* [__Introduction__](#introduction)
+* [__Configuration Introduction__](#configuration-introduction)
 * [__Configuration File Options__](#configuration-file-options)
 * [__Dataset Object Options__](#dataset-object-options)
 * [__Database Object Options__](#database-object-options)
@@ -24,7 +24,7 @@ Created by the Next Century Development Team
 * [__Help Options__](#help-options)
 * [__File Options__](#file-options)
 
-## __Introduction__
+## __Configuration Introduction__
 
 To run the Neon Dashboard, create a JSON configuration file at __app/config/config.yaml__ or __app/config/config.json__.  If __config.yaml__ is present, __config.json__ will be ignored.
 
