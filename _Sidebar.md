@@ -2,5 +2,5 @@
 
 [[Home]]
 --
-* [[Neon GTD User Guide]]
 * [[Neon Dashboard Configuration Guide]]
+* [[Neon Dashboard User Guide]]
