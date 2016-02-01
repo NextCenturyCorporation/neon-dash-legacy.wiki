@@ -1,8 +1,10 @@
-To run the Neon Dashboard, create a JSON configuration file at __app/config/config.json__.
+# __Neon Dashboard Configuration Guide__
 
-A sample configuration file is available in the git repository at __app/config/sample.config.json__.
+To run the Neon Dashboard, create a JSON configuration file at __app/config/config.yaml__ or __app/config/config.json__.  If __config.yaml__ is present, __config.json__ will be ignored.
 
-# Configuration File Options
+Sample configuration files are available in the git repository at __app/config/sample.config.yaml__ and __app/config/sample.config.json__.
+
+## __Configuration File Options__
 __datasets__ - An array of dataset objects representing datasets available through the NEON Dashboard. Each dataset objects has the following properties:
 
 * __name__
@@ -53,7 +55,7 @@ __files__ - (Optional) File paths to other configuration files containing additi
 
 __theme__ - (Optional) The starting dashboard theme.  Options:  light-green, dark-green.  Default:  light-green.
 
-# Dataset Object Options
+## __Dataset Object Options__
 Example:
 
 ```JSON
@@ -229,7 +231,7 @@ __options__ - (Optional) Miscellaneous configuration options with the following 
 
 Please see [__Options Object Options__](#options-object-options) for details.
 
-# Database Object Options
+## __Database Object Options__
 __name__ - The name of the database.
 
 __prettyName__ - (Optional) A label for the database displayed in the UI. Default: The database __name__.
@@ -244,7 +246,7 @@ __tables__ - An array of table/collection objects each with the following proper
 
 Tables will appear in dropdown boxes in the oreder they are listed. Please see [__Table Object Options__](#table-object-options) for details.
 
-# Table Object Options
+## __Table Object Options__
 __name__ - The name of the table.
 
 __prettyName__ - (Optional) A label for the table displayed in the UI. Default: The table __name__.
@@ -298,14 +300,14 @@ __mappings__ - (Optional) A mapping of specific configuration properties to fiel
 
 __enableRowSelection__ - (Optional) Whether selecting a row in the Data Table results in a new point to be added to the Map that displays the location. Default: false.
 
-# Field Object Options
+## __Field Object Options__
 __columnName__ - The name of the field in the table.
 
 __prettyName__ - (Optional) A label for the field displayed in the UI. Default: The field __name__.
 
 __hide__ - (Optional) If true, will hide the field in the Data Table. Default: false.
 
-# Map Configuration Options
+## __Map Configuration Options__
 __bounds__ - The starting bounds (the zoom and position of the map) for each Map using the latitude and longitude coordinates set in the following properties:
 
 * __top__ - Number between -90 and 90.
@@ -315,7 +317,7 @@ __bounds__ - The starting bounds (the zoom and position of the map) for each Map
 
 If no bounds are configured, each map will set its starting bounds to the minimum required to display all of its current data.
 
-# Map Layer Object Options
+## __Map Layer Object Options__
 __name__ - (Optional) A label for the map layer displayed in the UI. Default: The map layer __table__.
 
 __database__ - The name of the database.
@@ -361,7 +363,7 @@ __nodeDefaultColor__ - (Optional) The default node color used on a nodes layer.
 
 __lineDefaultColor__ - (Optional) The default line color used on a nodes layer.
 
-# Line Chart Object Options
+## __Line Chart Object Options__
 Example:
 
 ```JSON
@@ -421,7 +423,7 @@ __yAxis__ - The line chart y-axis field used to draw the line chart. This field 
 
 __category__ - (Optional) The category field used to draw groups on the line chart.
 
-# Linky Configuration Options
+## __Linky Configuration Options__
 __mentions__ - (Optional) Whether mentions should be linked. Default: false.
 
 __hashtags__ - (Optional) Whether hashtags should be linked. Default: false.
@@ -436,7 +438,7 @@ __linkTo__ - (Optional) Where __mentions__ and __hashtags__ should link to. Avai
 
 Default: twitter
 
-# Option Object Options
+## __Option Object Options__
 __colorMaps__ - (Optional) A list of objects containing color mappings for specific fields in a database. Each item contains a database name with an object containing table names. Each table name contains a list of fields in that table with a list of field values to colors. These values will be used to color points in the map on the points layer if the field is defined in __colorBy__ with the correct database and table name. Any missing field values will use the __defaultColor__ property. Example:
 
 ```JSON
@@ -467,7 +469,7 @@ Default: light and http
 
 __checkForNullCoordinates__ - (Optional) Whether the Map should check for null coordinates. Default: false.
 
-# Visualization Object Options
+## __Visualization Object Options__
 Example:
 
 ```JSON
@@ -571,7 +573,7 @@ All visualizations except the Filter Builder, Line Chart, Map, and Network Graph
 * Text Cloud: __bind-data-field__, __bind-filter-field__, __bind-filter-value__
 * Timeline: __bind-date-field__, __bind-granularity__
 
-# Dashboard Options
+## __Dashboard Options__
 __gridsterColumns__ - (Optional) The width of the Neon Dashboard in gridster units.  Default:  6.
 
 __gridsterMargins__ - (Optional) The margins for the visualizations in the Neon Dashboard in pixels.  Default:  10.
@@ -600,7 +602,7 @@ __translationKeys__ - (Optional) An object containing pairs of translation API n
 
 * __google__
 
-# External Services Options
+## __External Services Options__
 Example:
 ```JSON
 {
@@ -741,7 +743,7 @@ Each table can specify the Neon mappings for its own columns; please see [__Tabl
 * __minLon__ - Derived from __longitude__
 * __maxLon__ - Derived from __longitude__
 
-# User-ALE Options
+## __User-ALE Options__
 __loggingUrl__ - (Optional) The url of the User-ALE logging server. Default: `http://192.168.1.100`
 
 __toolName__ - (Optional) The name of your tool. Default: Neon Dashboard
@@ -767,7 +769,7 @@ __debug__ - (Optional) Whether to log messages to the console. Default: false.
 
 __sendLogs__ - (Optional) Whether to send logs to the __loggingUrl__. Default: false.
 
-# OpenCPU Options
+## __OpenCPU Options__
 __enableOpenCpu__ - (Optional) Whether to enable OpenCPU. Default: false.
 
 __enableLogging__ - (Optional) Whether to enable logging. Default: false.
@@ -782,12 +784,12 @@ __enableMmpp__ - (Optional) Whether to enable MMPP. Default: false.
 
 __url__ - The OpenCPU url.
 
-# Help Options
+## __Help Options__
 __guide__ - (Optional) File location of a guide to link to in the navigation bar help menu.
 
 __video__ - (Optional) Location of a video to link to in the navigation bar help menu.
 
-# File Options
+## __File Options__
 __datasets__ - (Optional) List of JSON file locations containing an object with a __dataset__ property that has the same options as [__Dataset Object Options__](#dataset-object-options).
 
 __layouts__ - (Optional) List of JSON file locations containing other layouts. Each file has the following properties:
