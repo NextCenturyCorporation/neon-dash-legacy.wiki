@@ -57,7 +57,7 @@ __Filter__:  A filter is an operation that is applied to all data queries on one
 
 __Unshared Filter__:  An unshared filter is a filter that affects only a single visualization.  Other visualizations in the dashboard viewing data from the same table(s) are not affected.  This can be helpful to compare two different groups of data using different visualizations which is impossible to do with a normal filter (since it would affect data in all of the visualizations).
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754588/c40d241a-c999-11e5-8c40-6c28deee2375.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/UnsharedFilter.png)
 
 *Two Aggregation Tables displaying earthquake data:  the one on the left has an unshared filter on Northern California (NC) while the one on the right has an unshared filter on Southern California (CI).*
 
@@ -71,25 +71,25 @@ For example, the tables in a dataset might have a date field with the same time 
 
 The __navigation bar provides__ multiple options that affect the entire dashboard.
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754576/c3ca848e-c999-11e5-8b08-59cbcb2546f4.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/NavigationBar.png)
 
 The __Dataset Configuration__ displays the name of the dataset currently active in the dashboard.  Click on the Dataset Configuration button to open a dropdown menu containing the list of known datasets.  Select a dataset from the menu to replace the current dataset and all existing visualizations with the selected dataset and its visualizations.  Select __Custom...__ to open a popup with options to create a new dataset using one or more databases accessible to the server running Neon.
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754559/c36d31f8-c999-11e5-9f62-579b722144a2.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/DatasetConfig.png)
 
 Click on the __Add Visualization__ button to open a popup containing a list of all the available visualizations.  Select an item from the list to add a new visualization of that type to the dashboard.  Please note that this button may be made unavailable through the dashboard configuration.
 
 For more information on how to define the list of visualizations which are available in the Neon Dashboard, please see the Neon Dashboard Configuration Guide on how to configure [Visualizations](https://github.com/NextCenturyCorporation/neon-gtd/wiki/Neon-Dashboard-Configuration-Guide#visualization-object-options).
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754556/c356691e-c999-11e5-8625-57b0cbf170a0.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/AddVisualization.png)
 
 The __Filter Tray__ displays the number of filters currently set in visualizations throughout the dashboard.  Click on the Filter Tray button to open a dropdown menu containing the list of set filters.  Select the trashcan icon next to a filter in order to remove that filter from the dashboard.  Please note that this button may be made unavailable through the dashboard configuration.
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754564/c38b2b18-c999-11e5-936d-9fe3707c65a3.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/FilterTray.png)
 
 Click on the __Options__ button to open a dropdown menu containing the different options available for the dashboard, including changing the color theme.  If made available through the dashboard configuration, users can also import or export data.
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754579/c3e52f28-c999-11e5-9c5d-22f0b3b2d3f1.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/Options.png)
 
 Click on the __Help__ button to open a dropdown menu containing the available help resources (like a user guide or tutorial video) that are made available through the dashboard configuration.
 
@@ -119,7 +119,7 @@ To __resize__ a visualization, click and drag on its side or bottom edge or one 
 
 ### __Aggregation Table__
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754562/c3826bae-c999-11e5-8059-33ed098835c3.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/AggregationTable.png)
 
 The __Aggregation Table__ visualization displays __aggregations of grouped data__ in a __tabular view__.  Each row represents a unique value (__group__) from the selected __group field__ and its corresponding __aggregated value__.  The aggregated value can be either the __count__ of the occurrences of the group or the __minimum__ or __maximum__ item from the selected __aggregation field__.  Click on a column header to __sort__ the column toggling between ascending and descending.  By default, the Aggregation Table has a __group limit__ of __5000__, restricting the data it displays to the __largest 5000 groups__.
 
@@ -129,7 +129,7 @@ Click on the gear icon in the upper-right corner to open the __Aggregation Table
 
 ### __Bar Chart__
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754558/c365596a-c999-11e5-92b4-5e074f1b3df4.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/BarChart.png)
 
 The __Bar Chart__ visualization plots __aggregations of grouped data__ as scaled __bars__.  Each bar represents a unique value (__group__) from the selected __group field__ and its corresponding __aggregated value__.  The aggregated value can be either the __count __of the occurrences of the group or the __sum__ or __average__ value from the selected __aggregation field__.  By default, the Bar Chart has a __group limit__ of __100__, restricting the data it displays to the __largest 100 groups__.  Hover over a bar to show a __tooltip__ containing the group and aggregated value represented by that bar.
 
@@ -139,7 +139,7 @@ Click on the __gear icon__ in the upper-right corner to open the __Bar Chart's o
 
 ### __Data Table__
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754561/c382bd34-c999-11e5-8e2d-5c4e293f8fde.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/DataTable.png)
 
 The __Data Table__ visualization displays __raw data__ in a __tabular view__.  Each __row__ is a __record__ in the data and each __column__ is a __field__.  By default, the Data Table has a __record limit__ of __5000__, restricting the data it displays to the __first 5000 records__ based on the selected __sort order__ and __sort field__.  Any __URLs__ in the records will be __hyperlinked__ and, when clicked, open in a new browser tab.
 
@@ -151,7 +151,7 @@ Click on the __gear icon__ in the upper-right corner to open the __Data Table's 
 
 ### __Filter Builder__
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754560/c371da00-c999-11e5-8caf-cb324a604484.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/FilterBuilder.png)
 
 The __Filter Builder__ visualization allows users to set __custom filters__ on their data.  Unlike other visualizations, the Filter Builder does not connect to a single database or table; users specify the database and table each filter affects.  The Filter Builder lists all filters it creates as individual __filter rows__; the last row in the list is an empty filter row for new filters.
 
@@ -163,9 +163,9 @@ Please note that filters other visualizations have set will be displayed in thos
 
 ### __Line Chart__
  
-![](https://cloud.githubusercontent.com/assets/10994382/12754565/c38d4790-c999-11e5-8103-94e18e10523b.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/LineChart.png)
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754563/c388529e-c999-11e5-95b2-4dd836af654e.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/LineChartGrouped.png)
 
 *__Top__:  A Line Chart containing a chart with a line for a single (combined) group.  __Bottom__:  A Line Chart containing a chart with multiple colored lines for different groups.*
 
@@ -177,19 +177,19 @@ Click and drag on the Line Chart to set a __date filter__ on the selected __date
 
 Click on the __gear icon__ in the upper-right corner to open the __Line Chart's options menu__.  Change the __Date Granularity__ setting of the charts (__day__ or __hour__) and whether to __Show Trendlines__ in the charts.  The menu also lists each chart by name and its set of action buttons.  Click on the __Visibility__ button to __hide or show__ a chart.  Click on the __Filtering__ button to __enable or disable filtering__ for the chart:  when filtering is disabled, the chart will ignore the date range restriction of the date filter.  Click on the __Edit__ button to show the list of options needed to create the chart, including the __chart name__, __database__, __table__, __date field__, __group field__, __aggregation__, and __aggregation field__.  Click on the __Save__ button to hide the list of options and recreate the chart using the new options.  Click on the __Delete__ button to remove the chart from the Line Chart.  If enabled through the dashboard configuration, click on the __Export to File__ button to download the Line Chart data.
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754573/c3c60238-c999-11e5-8170-1851f385f641.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/LineChartOptions.png)
 
 _Example of editing a chart in the options menu._
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754566/c392a3c0-c999-11e5-9494-ba7a04712e4b.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/LineChartOptionsButtons.png)
 
 *Options menu buttons from left to right:  Visibility, Filtering, Edit/Save, Delete.*
 
 ### __Map__
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754571/c3c0ef3c-c999-11e5-8684-cc5e1116e5e7.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/MapPoints.png)
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754568/c3a90e44-c999-11e5-86bf-fb2d1b6e3597.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/MapHeatmap.png)
 
 *__Top__:  A Map containing a points layer.  __Bottom__:  A Map containing a heatmap layer.*
 
@@ -206,19 +206,19 @@ Click and drag the Map to move (__pan__) the Map.  Use the mouse wheel or click 
 
 While holding the __SHIFT__ key, click and drag a __bounding box__ over the area of the Map to set a __map filter__ on that area.  A __filter notification__ will appear in the visualization and each data layer will automatically update itself based on the coordinates of the map filter.  Setting a filter causes other visualizations in the dashboard to update based on the filter's parameters.  Click on the __Delete (X)__ button in the filter notification to remove the filter and cause other visualizations to update again.
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754569/c3b026de-c999-11e5-92c8-0d6c15ab92d6.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/MapOptions.png)
 
 *Example of editing a map layer in the options menu.*
 
 Click on the __gear icon__ in the upper-right corner to open the __Map's options menu__.  Click on the __Reset Map View__ button to the move the Map to its __default position and zoom level__, the __Light__ and __Dark__ buttons to change the color of the __Base Layer__, or the __Add a New Layer__ button to __add a new data layer__.  The menu also lists each data layer by name and its set of action buttons.  Click on the __Visibility__ button to __hide or show__ a data layer.  Click on the __Filtering__ button to __enable or disable filtering__ for the data layer:  when filtering is disabled, the data layer will ignore the bounding box restriction of the map filter.  Click on the __Edit__ button to show the list of options needed to create the data layer, including the __layer name__, __layer type__, __data limit__, __database__, __table__, __latitude field__, __longitude field__, and other options specific to the layer type such as __size__ or __color__.  Click on the __Save__ button to hide the list of options and recreate the data layer using the new options.  Click on the __Delete__ button to remove the data layer from the Map.  If enabled through the dashboard configuration, click on the __Export to File__ button to download the Map data.
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754566/c392a3c0-c999-11e5-9494-ba7a04712e4b.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/LineChartOptionsButtons.png)
 
 *Options menu buttons from left to right:  Visibility, Filtering, Edit/Save, Delete.*
 
 ### __Network Graph__
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754574/c3c7bc5e-c999-11e5-8248-082d78889650.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/NetworkGraph.png)
 
 The __Network Graph__ visualization displays __networks of connected data__ as a __directed graph__.  Each __record__ from a single __table__ is represented as a circle (__node__) and lines (__links__) connecting the record's node to other nodes; a set of nodes that is linked together is called a __network__.  By default, the Network Graph has a __data limit__ of __500,000__, restricting the data it displays to the __first 500,000 records__ from the table.
 
@@ -247,7 +247,7 @@ The __Auto-Reload__ option determines whether the graph is automatically recreat
 
 Hover over a node or link to show a __tooltip__ containing the information about that node as well as __highlight__ that node's or link's network by making the other networks more transparent.  The __labels__ used in the tooltip can be configured through the dashboard configuration.
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754575/c3c83e54-c999-11e5-9a1e-4ea3bb797751.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/NetworkGraphSelectedAnnotated.png)
 
 *An example of hovering over the green node.*
 
@@ -257,7 +257,7 @@ Click on the __gear icon__ in the upper-right corner to open the __Network Graph
 
 ### __News Feed__
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754580/c3e6e2b4-c999-11e5-9e40-7f1263261bf4.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/NewsFeed.png)
 
 The __News Feed__ visualization lists __summarized information__ from __chronological data__.  Each __news item__ in the News Feed represents a __record__ from a single __table__ and contains the values of selected fields from that record.  News items are __sorted__ by the __date field__ and contain a __content field__ as well as (optionally) a __primary title field__ and a __secondary title field__.  By default, the News Feed has a __news limit__ of __50__, restricting the data it displays to the __first 50 records__ in the table based on the __sort order__ and __date field__.  Scroll down on the News Feed to load the next set of news items.
 
@@ -265,7 +265,7 @@ Click on the __gear icon__ in the upper-right corner to open the __News Feed's o
 
 ### __Ops Clock__
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754581/c3e92858-c999-11e5-9beb-63d793f20cd6.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/OpsClock.png)
 
 The __Ops Clock__ visualization displays __time data grouped by hour and day-of-week__ in a __circular chart__.  Each section of the chart (__bucket__) represents a specific __hour__ and __day-of-week__.  Buckets are colored with a __gradient__ based on the number of __records__ from a single __table__ that occur at that time:  the background color (white or dark gray) symbolizes few or no records while the main theme color (green) symbolizes a plurality of records compared to other buckets.
 
@@ -274,9 +274,9 @@ Click on the __gear icon__ in the upper-right corner to open the __Ops Clock's o
 
 ### __Scatter Plot__
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754577/c3dbaa3e-c999-11e5-9526-3b6467699d3c.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/ScatterPlot.png)
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754582/c3ed3b32-c999-11e5-8bb6-8dfd46df9db5.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/ScatterPlotHistogram.png)
 
 *__Top__:  A traditional scatter plot.  __Bottom__:  A histogram scatter plot.*
 
@@ -294,9 +294,9 @@ Click on the __gear icon__ in the upper-right corner to open the __Scatter Plot'
 
 ### __Sunburst Chart__
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754578/c3dd9ce0-c999-11e5-910a-0e2432fe6566.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/SunburstChart.png)
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754586/c3fb0fb4-c999-11e5-97a4-488218e27be2.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/SunburstChartMultiRing.png)
 
 *__Top__:  A Sunburst Chart showing the networks (Net) of earthquake activity.  __Bottom__:  A Sunburst Chart showing the type (Type) of earthquake activity for each network (Net).*
 
@@ -306,7 +306,7 @@ Click on the __gear icon__ in the upper-right corner to open the __Sunburst Char
 
 ### __Text Cloud__
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754584/c3f48f36-c999-11e5-85b2-d6be14ea2f74.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/TextCloud.png)
 
 The __Text Cloud__ visualization lists __text data aggregated and ordered by frequency__.  The __text items__ are extracted from a single __table__ based on the selected __data field__ (which can be either a __single value__ or a __list of values__).  The visualization displays the __top 40 text items__ in descending frequency; items that are the most frequent appear first and in larger font.  Hover over an item to show a __tooltip__ containing that item's __frequency__.
 
@@ -316,9 +316,9 @@ Click on the __gear icon__ in the upper-right corner to open the __Text Cloud's 
 
 ### __Timeline__
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754585/c3fe124a-c999-11e5-91e4-7a9de095f340.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/Timeline.png)
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754587/c401aff4-c999-11e5-9e08-9cec35949450.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/TimelineFiltered.png)
 
 *__Top__:  A Timeline.  __Bottom__:  A Timeline with a date filter displaying a Focus Timeline.*
 
@@ -336,13 +336,13 @@ If enabled through the settings in the Timeline's options menu, the __Animation 
 
 ## __External Applications__
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754570/c3b21f48-c999-11e5-9f3f-98400a3e46fd.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/Link.png)
 
 *A link icon for opening external applications and services.*
 
 The Neon Dashboard can be configured to link from its visualizations to one or more __external applications__ accessible through the browser.  Each link is generated based on the types of data available in the dataset:  for example, a user could open Google Maps using the coordinates from a point in a Map or Twitter using a Twitter username from an Aggregation Table or News Feed.  If this feature is enabled through the dashboard configuration, look for the __link icon__ (see image above) throughout the dashboard in __filter notifications__, __tabular views__, and the News Feed.  Click on a link icon to open a __popup__ containing a list of the available external applications.  Click on an application in the list to open it in a new browser tab.
 
-![](https://cloud.githubusercontent.com/assets/10994382/12754557/c363f93a-c999-11e5-8753-78b85ff2837c.png)
+![](https://github.com/NextCenturyCorporation/neon-gtd/wiki/images/1.1.5/ExternalServices.png)
 
 For more information on how to enable external applications available in the Neon Dashboard, please see the Neon Dashboard Configuration Guide on how to configure [External Services](https://github.com/NextCenturyCorporation/neon-gtd/wiki/Neon-Dashboard-Configuration-Guide#external-services-options).
 
