@@ -1,4 +1,4 @@
-# Neon Demo Widgets
+# Neon Demo Widgets 1.0.0
 
 Neon is a framework and provides middleware services to widget developers.  As a way to demonstrate Neon, a number of widgets are provided within a single-page demo application, along with a dataset that the widgets can operate on.
 
