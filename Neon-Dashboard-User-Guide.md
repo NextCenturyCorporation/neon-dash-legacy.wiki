@@ -34,8 +34,11 @@ The __Neon Framework__ provides middleware services to visualization developers.
 ## __Getting Started__
 
 To try an online demo of the Neon Dashboard, please go [here](http://neonframework.org/).
+
 To run Neon on your own computer, please read the instructions in the [Neon Overview](https://github.com/NextCenturyCorporation/neon).
+
 To build your own Neon visualization, please visit the [Neon Dashboard GitHub page](https://github.com/NextCenturyCorporation/neon-gtd).
+
 To configure your Neon Dashboard, please read the [Neon Dashboard Configuration Guide](https://github.com/NextCenturyCorporation/neon-gtd/wiki/Neon-Dashboard-Configuration-Guide).
 
 ## __Definitions__
