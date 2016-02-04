@@ -71,7 +71,7 @@ __userale__ - (Optional) Properties for logging user interaction through Draper 
 
 For more information about the User-ALE library, visit their [GitHub Page](https://github.com/draperlaboratory/user-ale).
 
-__opencpu__ - (Optional) Properties for adding behavior from the Neon OpenCPU library to the Timeline.  Please see [__OpenCPU Options__](#open-cpu-options) for details.
+__opencpu__ - (Optional) Properties for adding behavior from the Neon OpenCPU library to the Timeline.  Please see [__OpenCPU Options__](#opencpu-options) for details.
 
 For more information about OpenCPU, visit their [website](https://www.opencpu.org/).
 
@@ -176,7 +176,7 @@ __databases__ - An array of database objects each with the following properties:
 
 Databases will appear in dropdown boxes in the order they are listed. Please see [__Database Object Options__](#database-object-options) for details.
 
-__relations__ - An array of relation objects. Each relation obect has one or more properties whose names each correspond to a database in the dataset ("database property"). Each database property is mapped to another object which has one or more properties whose names each correspond to a table in the database ("table property"). Each table property is mapped to the name of a field in that table. The primary use of this feature is to sync filters on like fields in different tables/collections.
+__relations__ - (Optional) An array of relation objects. Each relation obect has one or more properties whose names each correspond to a database in the dataset ("database property"). Each database property is mapped to another object which has one or more properties whose names each correspond to a table in the database ("table property"). Each table property is mapped to the name of a field in that table. The primary use of this feature is to sync filters on like fields in different tables/collections.
 
 Example:
 ```JSON
@@ -196,7 +196,7 @@ Example:
 ```
 For more information about relations, please see the [Neon Dashboard User Guide](https://github.com/NextCenturyCorporation/neon-gtd/wiki/Neon-Dashboard-User-Guide).
 
-__mapLayers__ - An object that maps Map visualization names to arrays of map layer configuration objects each with the following properties:
+__mapLayers__ - (Optional) An object that maps Map visualization names to arrays of map layer configuration objects each with the following properties:
 
 * __name__
 * __database__
@@ -221,7 +221,7 @@ __mapLayers__ - An object that maps Map visualization names to arrays of map lay
 
 Please see [__Map Layer Object Options__](#map-layer-object-options) for details.
 
-__lineCharts__ - An object that maps Line Chart visualization names to arrays of line chart configuration objects each with the following properties:
+__lineCharts__ - (Optional) An object that maps Line Chart visualization names to arrays of line chart configuration objects each with the following properties:
 
 * __database__
 * __table__
@@ -255,7 +255,7 @@ __options__ - (Optional) Miscellaneous configuration options with the following 
 * __mapBaseLayer__
 * __checkForNullCoordinates__
 
-Please see [__Options Object Options__](#options-object-options) for details.
+Please see [__Option Object Options__](#option-object-options) for details.
 
 ## __Database Object Options__
 __name__ - The name of the database.
@@ -293,6 +293,8 @@ __mappings__ - (Optional) A mapping of specific configuration properties to fiel
 * __line_category__ - The group field used by the Line Chart.
 * __bar_x_axis__ - The X-axis field used by the Bar Chart.
 * __y_axis__ - The Y-axis field used by the Bar Chart and Line Chart.
+* __x_attr__ - The X-axis field used by the Scatter Plot.
+* __y_attr__ - The Y-axis field used by the Scatter Plot.
 * __color_by__ - The coloring field used by the Map.
 * __size_by__ - The sizing field used by the Map.
 * __nodeColorBy__ - The nodes coloring field used in the map.
@@ -320,6 +322,7 @@ __mappings__ - (Optional) A mapping of specific configuration properties to fiel
 * __newsfeed_name__ - A name for the news feed used by the News Feed and Graph.
 * __newsfeed_type__ - The type of news feed used by the News Feed and Graph.
 * __newsfeed_text__ - The text field used by the Graph.
+* __newsfeed_author__ - The nodes name field used by the Graph.
 * __allCoordinates__ - A list of objects containing mappings of all coordinate fields used by the map upon row selection in the Data Table. Each mapping has the following properties:
     * __latitude__ - A latitude field
     * __longitude__ - A longitude field
@@ -549,14 +552,12 @@ The following bindings are available:
 * __bind-table__ - The table
 * __bind-date-field__ - The date field
 * __bind-granularity__ - The date granularity for the Line Chart or Timeline
-* __bind-latitude-field__ - The latitude field
-* __bind-longitude-field__ - The longitude field
-* __bind-x-axis-field__ - The x-axis field for the Bar Chart
-* __bind-y-axis-field__ - The y-axis field for the Bar Chart
+* __bind-x-axis-field__ - The x-axis field for the Bar Chart or Scatter Plot
+* __bind-y-axis-field__ - The y-axis field for the Bar Chart or Scatter Plot
 * __bind-group-field__ - The group field for the Aggregation Table
 * __bind-aggregation__ - The aggregation type for the Aggregation Table or Bar Chart
 * __bind-aggregation-field__ - The secondary aggregation field for the Aggregation Table
-* __bind-data-field__ - The data field for the Text Cloud
+* __bind-tag-field__ - The tag field for the Text Cloud
 * __bind-limit__ - The data record limit
 * __bind-filter-field__ - The unshared filter field
 * __bind-filter-value__ - The unshared filter value
@@ -575,18 +576,21 @@ The following bindings are available:
 * __override-start-date__ - The start date
 * __override-end-date__ - The end date
 * __graph-type__ - The type of Scatter Plot (scatter, heatmapScatter, histogramScatter)
+* __sub-type__ - The line or marker type of the Scatter Plot (lines, markers, lines+markers)
 * __bind-value-field__ - The field to use for the total value for the Sunburst Chart.
 * __bind-arc-value__ - The value to display of the last arc in the Suburst Chart. Options:
 count or total. Defaults to count.
 * __bind-count-field__ - Deprecated.  Please use bind-group-field instead.
-* __bind-tag-field__ - Deprecated.  Please use bind-data-field instead.
 * __bind-head-field__ - Deprecated.  Please use bind-primary-title-field instead.
 * __bind-name-field__ - Deprecated.  Please use bind-secondary-title-field instead.
 * __bind-text-field__ - Deprecated.  Please use bind-content-field instead.
+* __limit-count__ - Deprecated.  Please use bind-limit instead.
+* __bind-attr-x__ - Deprecated.  Please use bind-x-axis-field instead.
+* __bind-attr-y__ - Deprecated.  Please use bind-y-axis-field instead.
 
-All visualizations except the Filter Builder, Line Chart, Map, and Network Graph use the __bind-database__ and __bind-table__ bindings.  All visualizations except the Filter Builder, Gantt Chart, Line Chart, and Map use the __bind-title__ binding.  The following visualizations use the listed bindings:
+All visualizations except the Filter Builder, Line Chart, Map, Network Graph, and Scatter Plot use the __bind-database__ and __bind-table__ bindings.  All visualizations except the Filter Builder, Gantt Chart, Line Chart, Map, and Scatter Plot use the __bind-title__ binding.  The following visualizations use the listed bindings:
 
-* Aggregation table: __bind-group-field__, __bind-aggregation__, __bind-aggregation-field__, __bind-filter-field__, __bind-filter-value__
+* Aggregation table: __bind-group-field__, __bind-aggregation__, __bind-aggregation-field__, __bind-filter-field__, __bind-filter-value__, __bind-limit__
 * Bar Chart: __bind-x-axis-field__, __bind-y-axis-field__, __bind-aggregation__, __bind-limit__
 * Gantt Chart: __bind-row-title-field__, __bind-start-field__, __bind-end-field__, __bind-color-field__, __bind-group-fields__, __bind-selected-groups__
 * Line Chart: __bind-config__, __bind-granularity__
@@ -594,10 +598,10 @@ All visualizations except the Filter Builder, Line Chart, Map, and Network Graph
 * Network Graph: __bind-feed-name__, __bind-feed-type__
 * News Feed: __bind-date-field__, __bind-primary-title-field__, __bind-secondary-title-field__, __bind-content-field__, __bind-feed-name__, __bind-feed-type__, __bind-filter-field__, __bind-filter-value__
 * Ops Clock: __bind-date-field__
-* Scatter Plot: __graph-type__, __bind-x-axis-field__, __bind-y-axis-field__, __bind-limit__
+* Scatter Plot: __graph-type__, __sub-type__, __bind-x-axis-field__, __bind-y-axis-field__, __bind-limit__, __bind-filter-field__
 * Sunburst: __bind-group-fields__, __bind-value-field__, __bind-arc-value__
-* Text Cloud: __bind-data-field__, __bind-filter-field__, __bind-filter-value__
-* Timeline: __bind-date-field__, __bind-granularity__
+* Text Cloud: __bind-tag-field__, __bind-filter-field__, __bind-filter-value__
+* Timeline: __bind-date-field__, __bind-granularity__, __override-start-date__, __override-end-date__
 
 ## __Dashboard Options__
 __gridsterColumns__ - (Optional) The width of the Neon Dashboard in gridster units.  Default:  6.
