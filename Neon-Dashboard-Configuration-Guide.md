@@ -358,7 +358,7 @@ __type__ - The type of map layer:
 * __points__
 * __heatmap__
 * __cluster__
-* __node__
+* __nodes and arrows__
 
 __active__ - (Optional) Whether filtering on this map layer starts enabled. Filtering on map layers can be enabled or disabled through a Map's options menu. If false, a layer will not restrict its data to a user-selected geo box. Default: false.
 
