@@ -26,9 +26,24 @@ Created by the Next Century Neon Development Team
 
 ## __Configuration Introduction__
 
-To run the Neon Dashboard, create a JSON configuration file at __app/config/config.yaml__ or __app/config/config.json__.  If __config.yaml__ is present, __config.json__ will be ignored.
+To run the Neon Dashboard, create a JSON configuration file at __app/config/config.yaml__ or __app/config/config.json__.  If __config.yaml__ is present, __config.json__ will be ignored.  
 
 Sample configuration files are available in the git repository at __app/config/sample.config.yaml__ and __app/config/sample.config.json__.
+
+Notes on file protections:
+
+ * The configuration values can in theory be set by anyone.  However, the config.json is within the
+   war at app/config/config.yaml or app/config.json.  Under tomcat, this file is within the webapps
+   directory.  Therefore, the file will need to be modified by someone with write privileges on that
+   directory.
+
+ * The user of the GTD has the option to save the work that they do.  This data is save in a Derby
+   database, which is written to a webapps/savedStates directory on Linux and a bin directory on
+   Windows.  This can only be written if the process that runs Tomcat (often a tomcat7 user) has
+   write privileges on that directory.  If you want to be able to save the state, an administrator
+   will need to make that directory writable by the appropriate user.  In the future, the location
+   that the Derby database will be written to will be configurable.
+
 
 ## __Configuration File Options__
 __datasets__ - An array of dataset objects representing datasets available through the NEON Dashboard. Each dataset objects has the following properties:
@@ -843,4 +858,9 @@ __layouts__ - (Optional) List of JSON file locations containing other layouts. E
         "type": "query-results-table"
     }]
 }
+
 ```
+
+
+
+
