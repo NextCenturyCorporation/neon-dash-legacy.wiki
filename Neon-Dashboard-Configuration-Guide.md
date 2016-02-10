@@ -26,7 +26,7 @@ Created by the Next Century Neon Development Team
 
 ## __Configuration Introduction__
 
-To run the Neon Dashboard, create a JSON configuration file at __app/config/config.yaml__ or __app/config/config.json__.  If __config.yaml__ is present, __config.json__ will be ignored.  
+To run the Neon Dashboard, create a JSON configuration file at __app/config/config.yaml__ or __app/config/config.json__.  If __config.yaml__ is present, __config.json__ will be ignored.
 
 Sample configuration files are available in the git repository at __app/config/sample.config.yaml__ and __app/config/sample.config.json__.
 
@@ -37,12 +37,12 @@ Notes on file protections:
    directory.  Therefore, the file will need to be modified by someone with write privileges on that
    directory.
 
- * The user of the GTD has the option to save the work that they do.  This data is save in a Derby
-   database, which is written to a webapps/savedStates directory on Linux and a bin directory on
-   Windows.  This can only be written if the process that runs Tomcat (often a tomcat7 user) has
-   write privileges on that directory.  If you want to be able to save the state, an administrator
-   will need to make that directory writable by the appropriate user.  In the future, the location
-   that the Derby database will be written to will be configurable.
+ * The user of the GTD has the option to save the work that they do.  This data is saved in a Derby
+   database, which is written to the savedStates directory located under the root Tomcat directory in
+   Linux and under the bin directory on Windows. This can only be written if the process that runs
+   Tomcat (often a tomcat7 user) has write privileges on that directory.  If you want to be able to
+   save the state, an administrator will need to make that directory writable by the appropriate user.
+   In the future, the location that the Derby database will be written to will be configurable.
 
 
 ## __Configuration File Options__
