@@ -226,9 +226,12 @@ __mapLayers__ - (Optional) An object that maps Map visualization names to arrays
 * __defaultColor__
 * __gradient__
 * __popupFields__
-* __sourceMapping__
-* __targetMapping__
-* __weightMapping__
+* __sourceLatitudeMapping__
+* __sourceLongitudeMapping__
+* __targetLatitudeMapping__
+* __targetLongitudeeMapping__
+* __nodeWeightMapping__
+* __lineWeightMapping__
 * __nodeColorBy__
 * __lineColorBy__
 * __nodeDefaultColor__
@@ -268,7 +271,7 @@ __options__ - (Optional) Miscellaneous configuration options with the following 
 
 * __colorMaps__
 * __mapBaseLayer__
-* __checkForNullCoordinates__
+* __checkForCoordinateValidation__
 
 Please see [__Option Object Options__](#option-object-options) for details.
 
@@ -393,11 +396,17 @@ __gradient__ - (Optional) Whether a gradient is applied to a points layer. If tr
 
 __popupFields__ - (Optional) An array of fields to display when a cluster is selected. Default: The number of points in the cluster.
 
-__sourceMapping__ - (Optional) The name of the source field used on a node layer. The field must be an object containing __latitudeMapping__ and __longitudeMapping__. Default: to.
+__sourceLatitudeMapping__ - (Optional) The name of the source latitude field used on a node layer. Default: from.latitude.
 
-__targetMapping__ - (Optional) The name of the target field used on a node layer. The field must be an object containing __latitudeMapping__ and __longitudeMapping__. Default: from.
+__sourceLongitudeMapping__ - (Optional) The name of the source longitude field used on a node layer. Default: from.longitude.
 
-__weightMapping__ - (Optional) The name of the weight field used on a node layer to determine the size of the nodes and lines. Default: wgt.
+__targetLatitudeMapping__ - (Optional) The name of the target latitude field used on a node layer. Default: to.latitude.
+
+__targetLongitudeMapping__ - (Optional) The name of the target longitude field used on a node layer. Default: to.longitude.
+
+__nodeWeightMapping__ - (Optional) The name of the weight field used on a node layer to determine the size of the nodes. Default: wgt.
+
+__lineWeightMapping__ - (Optional) The name of the weight field used on a node layer to determine the size of the lines. Default: wgt.
 
 __nodeColorBy__ - (Optional) The name of the field contained in both __sourceMapping__ and __targetMapping__ that is used on a node layer to color nodes by.
 
@@ -511,7 +520,9 @@ __mapBaseLayer__ - (Optional) The Map's base layer configuration options with th
 
 Default: light and http
 
-__checkForNullCoordinates__ - (Optional) Whether the Map should check for null coordinates. Default: false.
+__checkForCoordinateValidation__ - (Optional) The validation check the Map should apply to coordinates using the following properites:
+* __valid_numbers__: Check for numbers within the valid coordinate range.
+* __null_values__: Check for null coordinates only.
 
 ## __Visualization Object Options__
 Example:
