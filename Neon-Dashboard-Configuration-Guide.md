@@ -408,7 +408,7 @@ __nodeWeightMapping__ - (Optional) The name of the weight field used on a node l
 
 __lineWeightMapping__ - (Optional) The name of the weight field used on a node layer to determine the size of the lines. Default: wgt.
 
-__nodeColorBy__ - (Optional) The name of the field contained in both __sourceMapping__ and __targetMapping__ that is used on a node layer to color nodes by.
+__nodeColorBy__ - (Optional) The name of the field that is used on a node layer to color nodes by.
 
 __lineColorBy__ - (Optional) The name of the field used on a node layer to color lines by.
 
