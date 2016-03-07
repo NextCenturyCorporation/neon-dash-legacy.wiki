@@ -520,9 +520,9 @@ __mapBaseLayer__ - (Optional) The Map's base layer configuration options with th
 
 Default: light and http
 
-__checkForCoordinateValidation__ - (Optional) The validation check the Map should apply to coordinates using the following properites:
-* __valid_numbers__: Check for numbers within the valid coordinate range.
-* __null_values__: Check for null coordinates only.
+__checkForCoordinateValidation__ - (Optional) The validation check the Map should apply to coordinates using the following properties:
+* __valid_numbers__: Check for numbers within the valid coordinate range. Use this if some records have nulls, strings, or out of range numbers for latitude/longitude.
+* __null_values__: Check for null coordinates only. This is generally slower than __valid_numbers__. The only reason to use this is that on systems that have indexes to speed up range queries (e.g., MongoDB), the __valid_numbers__ check will return the results in order by latitude/longitude. If the map limit is less than the number of records that match the current filter, this will cause the points to fill the map from the bottom or top. If you aren't experiencing this problem, then __valid_numbers__ will probably give better performance.
 
 ## __Visualization Object Options__
 Example:
