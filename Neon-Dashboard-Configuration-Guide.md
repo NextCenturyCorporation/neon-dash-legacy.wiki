@@ -26,7 +26,7 @@ Created by the Next Century Neon Development Team
 
 ## __Configuration Introduction__
 
-To run the Neon Dashboard, create a JSON configuration file at __app/config/config.yaml__ or __app/config/config.json__.  If __config.yaml__ is present, __config.json__ will be ignored.
+To run the Neon Dashboard, create a configuration file at __app/config/config.yaml__ or __app/config/config.json__.  If __config.yaml__ is present, __config.json__ will be ignored.
 
 Sample configuration files are available in the git repository at __app/config/sample.config.yaml__ and __app/config/sample.config.json__.
 
