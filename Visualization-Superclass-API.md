@@ -397,30 +397,30 @@ The following functions are defined on $scope.functions.  They can be called by 
 ### __addResizeListener__
 
     /**
-     * Adds a resize listener to the given element in this visualization.
+     * Adds a resize listener defined by the superclass to the given jQuery element in this visualization.
      * @method addResizeListener
      * @param {String} element
      */
 
-### __createLinkButtons__
-
     /**
-     * Creates and returns the link buttons for the given field object and data array.
-     * @method createLinkButtons
-     * @param {Object} field Containing {String} columnName
-     * @param {Array} array A list of objects each containing a property matching the field name
-     * @return {Array} buttons
+     * Returns whether any of the external application services are active.
+     * @method areExternalServicesActive
+     * @return {Boolean}
      */
+    $scope.functions.areExternalServicesActive = function() {
+        return external.active;
+    };
 
 ### __createLinksForData__
 
     /**
-     * Creates and returns the links for the given external service type, link key, and link data.
+     * Creates and returns the links for the given external service type, link data, link key, and link source.
      * @method createLinksForData
-     * @param {String} type
-     * @param {String} key
-     * @param {Object} data
-     * @return {Object} links
+     * @param {String} type The type of external application
+     * @param {Object} data The data on which to create the links
+     * @param {String} key The unique key to save the new links in the links popup service
+     * @param {String} [source=$scope.visualizationId] (Optional) The unique source to save the new links in links popup service
+     * @return {Boolean} Whether any links were created
      */
 
 ### __getDatasetOptions__
@@ -479,9 +479,9 @@ The following functions are defined on $scope.functions.  They can be called by 
     /**
      * Logs a change of the given option to the given value using an element of the given type, runs a new query and updates the data in this visualization.
      * @method logChangeAndUpdate
-     * @param {String} option
-     * @param {String} value
-     * @param {String} [type] (Optional)
+     * @param {String} option The name of the changed visualization option for the log message
+     * @param {String} value The new value of the changed visualization option for the log message
+     * @param {String} [type=combobox] (Optional) The type of HTML element that was used to trigger the change
      */
 
 ### __publish__
@@ -501,9 +501,9 @@ The following functions are defined on $scope.functions.  They can be called by 
      * @param {Object} [options] The collection of function arguments.
      * @param {String} [options.databaseName] (Optional) The name of a databse.  If not given, queries and updates all layers.
      * @param {String} [options.tableName] (Optional) The name of a table.  If not given, queries and updates all layers.
-     * @param {Function} [options.addToQuery] (Optional) The function to help build the Neon query.  If not given, it uses $scope.functions.addToQuery.
-     * @param {Function} [options.executeQuery] (Optional) The function to execute the Neon query.  If not given, it uses $scope.functions.executeQuery.
-     * @param {Function} [options.updateData] (Optional) The function to update the data in this visualization.  If not given, it uses $scope.functions.updateData.
+     * @param {Function} [options.addToQuery=$scope.functions.addToQuery] (Optional) The function to help build the Neon query.  If not given, it uses $scope.functions.addToQuery.
+     * @param {Function} [options.executeQuery=$scope.functions.executeQuery] (Optional) The function to execute the Neon query.  If not given, it uses $scope.functions.executeQuery.
+     * @param {Function} [options.updateData=$scope.functions.updateData] (Optional) The function to update the data in this visualization.  If not given, it uses $scope.functions.updateData.
      */
 
 ### __removeLinks__
@@ -520,7 +520,7 @@ The following functions are defined on $scope.functions.  They can be called by 
     /**
      * Removes the Neon filter from the dashboard on all filterable layers in this visualization.
      * @method removeNeonFilter
-     * @param {Boolean} [queryAfterFilter] (Optional)
+     * @param {Boolean} [queryAfterFilter=false] (Optional)
      */
 
 ### __runTranslation__
@@ -547,7 +547,7 @@ The following functions are defined on $scope.functions.  They can be called by 
     /**
      * Adds or replaces the Neon filter in the dashboard on all filterable layers based on the filter values set in this visualization.
      * @method updateNeonFilter
-     * @param {Boolean} [queryAfterFilter] (Optional)
+     * @param {Boolean} [queryAfterFilter=false] (Optional)
      */
 
 ## __Single Layer Superclass Abstract Functions__
@@ -574,9 +574,19 @@ The following functions are defined on $scope.functions for visualizations using
     /**
      * Creates and returns the links for the given field object and item object.
      * @method createLinks
-     * @param {Object} field Containing {String} columnName
-     * @param {String} value
-     * @return {Object} links
+     * @param {Object} field The field object on which to create the links containing {String} columnName
+     * @param {String} value The value on which to create the links
+     * @return {Boolean} Whether any links were created
+     */
+
+### __createLinkButtons__
+
+    /**
+     * Creates and returns the link buttons for the given field object and data array.
+     * @method createLinkButtons
+     * @param {Object} field The field object on which to create the link containing {String} columnName
+     * @param {Array} array A list of objects each containing a property matching the field name
+     * @return {Array} The list of link buttons as HTML strings
      */
 
 ### __findFieldObject__
@@ -585,8 +595,8 @@ The following functions are defined on $scope.functions for visualizations using
      * Finds and returns the field object in the global list of fields that matches the binding or mapping with the given key.
      * Returns a blank field object if no such field exists.
      * @method findFieldObject
-     * @param {String} bindingKey
-     * @param {String} mappingKey
+     * @param {String} bindingKey The name of a visualization binding that may contain a field name
+     * @param {String} mappingKey The name of a Neon mapping that may contain a field name
      * @return {Object}
      */
 
@@ -602,7 +612,7 @@ The following functions are defined on $scope.functions for visualizations using
 ### __getFilterKey__
 
     /**
-     * Returns the filter key for the given filter clause.
+     * Returns the filter key for the given Neon filter clause.
      * @method getFilterKey
      * @param {Object} filterClause
      * @return {String}
@@ -728,9 +738,21 @@ The following functions are defined on $scope.functions for visualizations using
      * @method createLinks
      * @param {String} databaseName
      * @param {String} tableName
-     * @param {Object} field Containing {String} columnName
-     * @param {String} value
-     * @return {Object} links
+     * @param {Object} field The field object on which to create the links containing {String} columnName
+     * @param {String} value The value on which to create the links
+     * @return {Boolean} Whether any links were created
+     */
+     
+### __createLinkButtons__
+
+    /**
+     * Creates and returns the link buttons for the given field object and data array in the database and table with the given names.
+     * @method $scope.functions.createLinkButtons
+     * @param {String} databaseName
+     * @param {String} tableName
+     * @param {Object} field The field object on which to create the link containing {String} columnName
+     * @param {Array} array A list of objects each containing a property matching the field name
+     * @return {Array} The list of link buttons as HTML strings
      */
 
 ### __deleteLayer__
@@ -747,9 +769,8 @@ The following functions are defined on $scope.functions for visualizations using
     /**
      * Finds and returns the field object in the fields in the given layer that matches the given field name or mapping with the given key.
      * Returns a blank field object if no such field exists.
-     * @method findFieldObject
-     * @param {String} fieldName
-     * @param {String} mappingKey
+     * @param {String} fieldName A field name to find in the list of fields in the given layer
+     * @param {String} mappingKey The name of a Neon mapping that may contain a field name
      * @param {Object} layer
      * @return {Object}
      */
@@ -768,7 +789,7 @@ The following functions are defined on $scope.functions for visualizations using
 ### __getFilterKey__
 
     /**
-     * Returns the filter key for the database and table in the given layer and the given filter clause.
+     * Returns the filter key for the database and table in the given layer and the given Neon filter clause.
      * @method getFilterKey
      * @param {Object} layer
      * @param {Object} filterClause
