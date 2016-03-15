@@ -169,19 +169,19 @@ Example:
     }]
 }
 ```
-__name__ - A label for the dataset displayed in the UI.
+__name__ - The human-readable label for the dataset displayed in the UI (can contain spaces and punctuation).
 
-__datastore__ - The type of database server:
+__datastore__ - The type of database server (for details on which versions are supported, see [Neon Run-time Dependencies](https://github.com/NextCenturyCorporation/neon/wiki/Requirements#run-time-dependencies)):
 
 * mongo
 * sparksql
 * elasticsearch
 
-__hostname__ - The host name/address of the database server.
+__hostname__ - The host name/address of the database server and the port number, if not the standard port number for that database (e.g., "example.com:1234").
 
-__layout__ - (Optional) The name of the visualization layout created when the dataset is displayed. The name corresponds to the layout in the __layouts__ property. Default: "default".
+__layout__ - _(Optional)_ The name of the visualization layout created when the dataset is displayed. The name corresponds to the layout in the __layouts__ property. Default: "default".
 
-__connectOnLoad__ - (Optional) Whether this dataset is automatically displayed when the dashboard is first loaded. If multiple datasets have this value set to true, only the first one with this field will be loaded. Default: false.
+__connectOnLoad__ - _(Optional)_ Whether this dataset is automatically displayed when the dashboard is first loaded. If multiple datasets have this value set to true, only the first one with this field will be loaded. Default: false.
 
 __databases__ - An array of database objects each with the following properties:
 
@@ -189,9 +189,9 @@ __databases__ - An array of database objects each with the following properties:
 * __prettyName__
 * __tables__
 
-Databases will appear in dropdown boxes in the order they are listed. Please see [__Database Object Options__](#database-object-options) for details.
+Please see [__Database Object Options__](#database-object-options) for details. Databases will appear in dropdown boxes in the order they are listed.
 
-__relations__ - (Optional) An array of relation objects. Each relation obect has one or more properties whose names each correspond to a database in the dataset ("database property"). Each database property is mapped to another object which has one or more properties whose names each correspond to a table in the database ("table property"). Each table property is mapped to the name of a field in that table. The primary use of this feature is to sync filters on like fields in different tables/collections.
+__relations__ - _(Optional)_ An array of relation objects. Each relation obect has one or more properties whose names each correspond to a database in the dataset ("database property"). Each database property is mapped to another object which has one or more properties whose names each correspond to a table in the database ("table property"). Each table property is mapped to the name of a field in that table. The primary use of this feature is to sync filters on like fields in different tables/collections.
 
 Example:
 ```JSON
@@ -211,7 +211,7 @@ Example:
 ```
 For more information about relations, please see the [Neon Dashboard User Guide](https://github.com/NextCenturyCorporation/neon-gtd/wiki/Neon-Dashboard-User-Guide).
 
-__mapLayers__ - (Optional) An object that maps Map visualization names to arrays of map layer configuration objects each with the following properties:
+__mapLayers__ - _(Optional)_ An object that maps Map visualization names to arrays of map layer configuration objects each with the following properties:
 
 * __name__
 * __database__
@@ -239,7 +239,7 @@ __mapLayers__ - (Optional) An object that maps Map visualization names to arrays
 
 Please see [__Map Layer Object Options__](#map-layer-object-options) for details.
 
-__lineCharts__ - (Optional) An object that maps Line Chart visualization names to arrays of line chart configuration objects each with the following properties:
+__lineCharts__ - _(Optional)_ An object that maps Line Chart visualization names to arrays of line chart configuration objects each with the following properties:
 
 * __database__
 * __table__
@@ -252,13 +252,13 @@ __lineCharts__ - (Optional) An object that maps Line Chart visualization names t
 
 Please see [__Line Chart Object Options__](#line-chart-object-options) for details.
 
-__mapConfig__ - (Optional) An object that maps Map visualization names to configuration options each with the following properties:
+__mapConfig__ - _(Optional)_ An object that maps Map visualization names to configuration options each with the following properties:
 
 * __bounds__
 
 Please see [__Map Configuration Options__](#map-configuration-options) for details.
 
-__linkyConfig__ - (Optional) Link configuration options for with the following properties:
+__linkyConfig__ - _(Optional)_ Link configuration options for with the following properties:
 
 * __mentions__
 * __hashtags__
@@ -267,7 +267,7 @@ __linkyConfig__ - (Optional) Link configuration options for with the following p
 
 Please see [__Linky Configuration Options__](#linky-configuration-options) for details.
 
-__options__ - (Optional) Miscellaneous configuration options with the following properties:
+__options__ - _(Optional)_ Miscellaneous configuration options with the following properties:
 
 * __colorMaps__
 * __mapBaseLayer__
@@ -278,7 +278,7 @@ Please see [__Option Object Options__](#option-object-options) for details.
 ## __Database Object Options__
 __name__ - The name of the database.
 
-__prettyName__ - (Optional) A label for the database displayed in the UI. Default: The database __name__.
+__prettyName__ - _(Optional)_ A label for the database displayed in the UI. Default: The database __name__.
 
 __tables__ - An array of table/collection objects each with the following properties:
 
@@ -288,24 +288,24 @@ __tables__ - An array of table/collection objects each with the following proper
 * __mappings__
 * __enableRowSelection__
 
-Tables will appear in dropdown boxes in the oreder they are listed. Please see [__Table Object Options__](#table-object-options) for details.
+Please see [__Table Object Options__](#table-object-options) for details. Tables will appear in dropdown boxes in the oreder they are listed.
 
 ## __Table Object Options__
 __name__ - The name of the table.
 
-__prettyName__ - (Optional) A label for the table displayed in the UI. Default: The table __name__.
+__prettyName__ - _(Optional)_ A label for the table displayed in the UI. Default: The table __name__.
 
-__fields__ - (Optional) An array of field objects with the following properties:
+__fields__ - _(Optional)_ An array of field objects with the following properties:
 
 * __columnName__
 * __prettyName__
 * __hide__
 
-Fields will appear the the Data Table in the order they are listed. Please see [__Field Object Options__](#field-object-options) for details.
+Please see [__Field Object Options__](#field-object-options) for details. Fields will appear the the Data Table in the order they are listed.
 
-__mappings__ - (Optional) A mapping of specific configuration properties to field names. These fields will be used by any instance of the specified visualization unless that instance has an overriding field data binding. The following properties are available:
+__mappings__ - _(Optional)_ A mapping of specific configuration properties to field names. These fields will be used by any instance of the specified visualization unless that instance has an overriding field data binding. The following properties are available:
 
-* __date__ - The date field used by the Timeline, Ops Clock, Line Chart, Graph, Filter Builder, News Feed, and Map.
+* __date__ - The date and time field used by the Timeline, Ops Clock, Line Chart, Graph, Filter Builder, News Feed, and Map. If a record only has a date without time information, 12:00 AM will be assumed.
 * __latitude__ - The latitude field used by the Map.
 * __longitude__ - The longitude field used by the Map.
 * __line_category__ - The group field used by the Line Chart.
@@ -320,8 +320,8 @@ __mappings__ - (Optional) A mapping of specific configuration properties to fiel
 * __sort_by__ - The sorting field used by the Data Table.
 * __count_by__ - The field used by the Aggregation Table.
 * __tags__ - The tag field used by the Text Cloud.
-* __graph_nodes__ - The nodes field used by the Graph.
-* __graph_links__ - The links field used by the Graph.
+* __graph_nodes__ - The field that contains the Graph node identifier that the record belongs to.
+* __graph_links__ - The field that contains the Graph node identifier(s) that the record links to. This can either be a string or an array of strings.
 * __graph_node_name__ - The nodes name field used by the Graph.
 * __graph_link_name__ - The links name field used by the Graph.
 * __graph_node_size__ - The nodes size field used by the Graph.
