@@ -739,6 +739,8 @@ Each table can specify the Neon mappings for its own columns; please see [__Tabl
 * __maxLon__ - Derived from __longitude__
 
 ## __User-ALE Options__
+__enable__ - (Optional) If false, then User-ALE logging will be disabled, and the log messages will be ignored. Default: true
+
 __loggingUrl__ - (Optional) The url of the User-ALE logging server. Default: `http://192.168.1.100`
 
 __toolName__ - (Optional) The name of your tool. Default: Neon Dashboard
