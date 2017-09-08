@@ -187,7 +187,7 @@ Example:
     }]
 }
 ```
-For more information about relations, please see the [Neon Dashboard User Guide](https://github.com/NextCenturyCorporation/neon-gtd/wiki/Neon-Dashboard-User-Guide).
+For more information about relations, please see the [Neon Dashboard User Guide](https://github.com/NextCenturyCorporation/neon-dash/wiki/Neon-Dashboard-User-Guide).
 
 __mapConfig__ - (Optional) An object that maps Map visualization names to configuration options each with the following properties:
 
