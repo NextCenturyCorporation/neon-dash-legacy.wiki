@@ -1,3 +1,8 @@
+# NOTE
+
+**Neon-Dash is still under development. These configuration docs are for the older Neon-GTD,
+and are here for reference. All configuration options may change until a release is ready.**
+
 # __Neon Dashboard Configuration Guide (Development Version)__
 
 Version 1.2
@@ -19,7 +24,6 @@ Created by the Next Century Neon Development Team
 * [__Dashboard Options__](#dashboard-options)
 * [__External Services Options__](#external-services-options)
 * [__User-ALE Options__](#user-ale-options)
-* [__OpenCPU Options__](#opencpu-options)
 * [__Help Options__](#help-options)
 * [__File Options__](#file-options)
 
@@ -89,10 +93,6 @@ __externalServices__ - (Optional) Properties for linking the Neon Dashboard to e
 __userale__ - (Optional) Properties for logging user interaction through Draper Laboratory's User-ALE library.  Please see [__User-ALE Options__](#user-ale-options) for details.
 
 For more information about the User-ALE library, visit their [GitHub Page](https://github.com/draperlaboratory/user-ale).
-
-__opencpu__ - (Optional) Properties for adding behavior from the Neon OpenCPU library to the Timeline.  Please see [__OpenCPU Options__](#opencpu-options) for details.
-
-For more information about OpenCPU, visit their [website](https://www.opencpu.org/).
 
 __help__ - (Optional) Location paths to guides and videos to link to in the navigation bar help menu. Please see [__Help Options__](#help-options) for details.
 
@@ -765,21 +765,6 @@ __workerUrl__ - (Optional) File location of the User-ALE worker file. Default: l
 __debug__ - (Optional) Whether to log messages to the console. Default: false.
 
 __sendLogs__ - (Optional) Whether to send logs to the __loggingUrl__. Default: false.
-
-## __OpenCPU Options__
-__enableOpenCpu__ - (Optional) Whether to enable OpenCPU. Default: false.
-
-__enableLogging__ - (Optional) Whether to enable logging. Default: false.
-
-__useAlerts__ - (Optional) Whether to use alerts. Default: false.
-
-__enableAnomalyDetection__ - (Optional) Whether to enable anomaly detection. Default: false.
-
-__enableStl2__ - (Optional) Whether to enable STL2 . Default: false.
-
-__enableMmpp__ - (Optional) Whether to enable MMPP. Default: false.
-
-__url__ - The OpenCPU url.
 
 ## __Help Options__
 __guide__ - (Optional) File location of a guide to link to in the navigation bar help menu.

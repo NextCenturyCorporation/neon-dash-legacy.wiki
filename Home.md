@@ -1,12 +1,12 @@
 # Overview #
 
-The Neon Geo Temporal Dashboard (neon-dash) is a sample analysis dashboard built upon the [Neon Framework][2]. It includes a number of geo-spatial and temporal data visualizations built as [AngularJS][9] directives that use the Neon framework to query and filter data served by [MongoDB][4], [Elastic Search][10] or an [Apache Spark][5] server.
+The Neon Dashboard (neon-dash) is a sample analysis dashboard built upon the [Neon Framework][2]. It includes a number of geo-spatial and temporal data visualizations built as [AngularJS][9] directives that use the Neon framework to query and filter data served by [MongoDB][4], [Elastic Search][10] or an [Apache Spark][5] server.
 
 [Neon][2] is a software platform designed to help developers integrate disparate visualization widgets with your data stores. It includes a **Data Access API** that makes it easy to query an underlying database directly from JavaScript or RESTful endpoints. Additionally, the [Neon][2] **Interaction API** provides capabilities for inter-widget communication and shared data filters, allowing multiple visualizations to interact without being explicitly aware of one another.
 
 ## Want to See Neon Working? ##
 
-To see an example of neon-dash, [[Click here|http://demo.neonframework.org/neon-gtd/app/#]].  This dashboard application has been loaded with sample Earthquake data to demonstrate multiple data views working together.  Use of the dashboard is described in the [[Neon GTD User Guide]].
+To see an example of neon-dash, [[Click here|http://demo.neonframework.org/neon-gtd/app/#]].  This dashboard application has been loaded with sample Earthquake data to demonstrate multiple data views working together.  Use of the dashboard is described in the [[Neon Dashboard User Guide]].
 
 Each of the widgets in the example application is independent; they do not communicate with each other directly.  The Neon server manages all active data filters set by any visualization and applies them to any Neon query in a user session as necessary.  Changes in data selections and filter states are promulgated to each visualization via Neon's client-side messaging API.
 
