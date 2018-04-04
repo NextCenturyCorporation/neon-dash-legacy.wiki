@@ -22,9 +22,7 @@ Created by the Next Century Neon Development Team
 * [__Visualization Object Options__](#visualization-object-options)
 * [__Multiple Layer Visualization Configuration__](#multiple-layer-visualization-configuration)
 * [__Dashboard Options__](#dashboard-options)
-* [__External Services Options__](#external-services-options)
 * [__Help Options__](#help-options)
-* [__File Options__](#file-options)
 
 ## __Configuration Introduction__
 
