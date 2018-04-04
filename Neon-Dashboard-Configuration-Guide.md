@@ -20,6 +20,7 @@ Created by the Next Century Neon Development Team
 * [__Linky Configuration Options__](#linky-configuration-options)
 * [__Option Object Options__](#option-object-options)
 * [__Visualization Object Options__](#visualization-object-options)
+* [__Document Viewer Metadata__](#document-viewer-metadata)
 * [__Multiple Layer Visualization Configuration__](#multiple-layer-visualization-configuration)
 * [__Dashboard Options__](#dashboard-options)
 * [__Help Options__](#help-options)
