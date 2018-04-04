@@ -738,33 +738,6 @@ Each table can specify the Neon mappings for its own columns; please see [__Tabl
 * __minLon__ - Derived from __longitude__
 * __maxLon__ - Derived from __longitude__
 
-## __User-ALE Options__
-__enable__ - (Optional) If false, then User-ALE logging will be disabled, and the log messages will be ignored. Default: true
-
-__loggingUrl__ - (Optional) The url of the User-ALE logging server. Default: `http://192.168.1.100`
-
-__toolName__ - (Optional) The name of your tool. Default: Neon Dashboard
-
-__toolVersion__ - (Optional) The version of your tool. No default.
-
-__elementGroups__ - (Optional) List of element groups used. Default:
-
-```JSON
-[
-    "top",
-    "map_group",
-    "table_group",
-    "chart_group",
-    "query_group",
-    "graph_group"
-]
-```
-
-__workerUrl__ - (Optional) File location of the User-ALE worker file. Default: lib/user-ale/js/userale-worker.js
-
-__debug__ - (Optional) Whether to log messages to the console. Default: false.
-
-__sendLogs__ - (Optional) Whether to send logs to the __loggingUrl__. Default: false.
 
 ## __Help Options__
 __guide__ - (Optional) File location of a guide to link to in the navigation bar help menu.
