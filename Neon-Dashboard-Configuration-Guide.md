@@ -76,31 +76,9 @@ __layouts__ - An object containg names of visualization layouts each mapped to a
  
 Undefined properties are set to their default values.  Please see [__Visualization Object Options__](#visualization-object-options) for details.
 
-__visualizations__ - (Optional) An array of visualization objects that updates the objects in the default list of visualizations available through the "Add Visualization" button in the navigation bar. Each visualization object has the following properties:
-
-* __type__ (Required)
-* __name__ (Optional)
-* __icon__ (Optional)
-* __sizex__ (Optional)
-* __sizey__ (Optional)
-* __row__ (Optional)
-* __col__ (Optional)
-
-Undefined properties are set to their default values.  Please see [__Visualization Object Options__](#visualization-object-options) for details.
-
 __dashboard__ - (Optional) Miscellaneous properties. Please see [__Dashboard Options__](#dashboard-options) for details.
 
-__externalServices__ - (Optional) Properties for linking the Neon Dashboard to external applications through web-intents-like services.  Please see [__External Services Options__](#external-services-options) for details.
-
-
-
-For more information about the User-ALE library, visit their [GitHub Page](https://github.com/draperlaboratory/user-ale).
-
 __help__ - (Optional) Location paths to guides and videos to link to in the navigation bar help menu. Please see [__Help Options__](#help-options) for details.
-
-__files__ - (Optional) File paths to other configuration files containing additional datasets and layouts.  This option is available for users who want to save datasets and/or layouts in files separate from the config.json file.  Please see [__File Options__](#file-options) for details.
-
-__theme__ - (Optional) The starting dashboard theme.  Options:  light-green, dark-green.  Default:  light-green.
 
 ## __Dataset Object Options__
 Example:
@@ -486,6 +464,7 @@ count or total. Defaults to count.
 * __linkedNodeField__ - The field containing linked node IDs or arrays of node IDs for the Network Graph
 * __linkedNameField__ - The field containing linked node names or arrays of node names for the Network Graph
 * __linkedSizeField__ - The field containing linked node sizes or arrays of node sizes for the Network Graph
+* __metadataFields__ - An array of fields to display in the Document Viewer in addition to document text (see [__Document Viewer Configuration__](#document-viewer-metadata) for details)
 * __nameField__ - The node name field for the Network Graph
 * __nodeColorCode__ - The HTML color code for nodes in a Map nodes and arrows layer
 * __nodeColorField__ - The color field for nodes in a Map nodes and arrows layer
@@ -495,9 +474,7 @@ count or total. Defaults to count.
 * __overrideEndDate__ - The end date for the Timeline
 * __popupFields__ - An array of fields to display in a popup in a Map cluster layer
 * __primaryTitleField__ - The primary title field for the News Feed
-* __rowTitleField__ - The row title field for the Gantt Chart
 * __secondaryTitleField__ - The secondary title field for the News Feed
-* __selectedGroups__ - A string of selected group fields separated by a comma for the Gantt Chart
 * __show__ - Whether a data layer in a multiple layer visualization is shown by default
 * __sizeField__ - The size field for the Map or Network Graph
 * __sourceLatitudeField__ - The source latitude field for a Map nodes and arrows layer
@@ -526,16 +503,48 @@ The following visualizations use the listed bindings:
 
 * Aggregation table: __groupField__, __aggregationType__, __aggregationField__, __limit__
 * Bar Chart: __groupField__, __aggregationType__, __aggregationField__, __limit__
-* Gantt Chart: __rowTitle-field__, __startField__, __endField__, __colorField__, __groupFields__, __selectedGroups__
+* Document Viewer: __dataField__, __dateField__, 
 * Line Chart: __config__, __granularity__
 * Map: __config__
 * Network Graph: __nodeField__, __nameField__, __sizeField__, __dateField__, __flagField__, __textField__, __linkedNodeField__, __linkedNameField__, __linkedSizeField__, __flagMode__, __tooltipIdLabel__, __tooltipDataLabel__, __tooltipNameLabel__, __tooltipSizeLabel__, __tooltipFlagLabel__, __tooltipSourceNameLabel__, __tooltipTargetNameLabel__, __tooltipSourceSizeLabel__, __tooltipTargetSizeLabel__, __feedName__, __feedType__
 * News Feed: __dateField__, __primaryTitleField__, __secondaryTitleField__, __contentField__, __feedName__, __feedType__
-* Ops Clock: __dateField__
 * Scatter Plot: __type__, __subType__, __xAxisField__, __yAxisField__, __limit__
-* Sunburst: __groupFields__, __valueField__, __arcValue__
 * Text Cloud: __dataField__
 * Timeline: __dateField__, __granularity__, __overrideStartDate__, __overrideEndDate__
+
+## __Document Viewer Metadata__
+
+Example:
+```JSON
+{
+    "name": "Document Viewer",
+    "icon": "DocumentViewer64",
+    "type": "document-viewer",
+    "sizex": 4,
+    "sizey": 4,
+    "row":   0,
+    "col":   0,
+    "bindings": {
+        "title": "myTitle",
+        "metadataFields": [
+            {
+                "name": "Date",
+                "field": "dateRecorded"
+            },
+            {
+                "name": "Location",
+                "field": "location.name"
+            },
+            {
+                "name": "Poster",
+                "field": "postedBy"
+            }
+        ]
+    }
+}
+```
+
+The Document Viewer can display a configurable set of data in addition to document text. The __metadataFields__ option is used to specify what additional fields should be shown (the "field" option of each entry in the list) as well as what label it should have (the "name" option).
 
 ## __Multiple Layer Visualization Configuration__
 Example:
@@ -599,176 +608,7 @@ __translationKeys__ - (Optional) An object containing pairs of translation API n
 
 * __google__
 
-## __External Services Options__
-Example:
-```JSON
-{
-    "externalServices": {
-        "configList": ["./config/services.json", "http://1.2.3.4:8080/config"],
-        "imageDirectory": "./images",
-        "fileProperties": {
-            "url": "url",
-            "name": "name",
-            "image": "image",
-            "services": "services"
-        },
-        "servicesMappings": {
-            "bounds": "geobounds",
-            "date": "daterange",
-            "point": "geoloc",
-            "tags": "hashtag",
-            "custom_number_1": "id",
-            "custom_string_1": "user"
-        },
-        "argsMappings": {
-            "bounds": {
-                "geobounds": {
-                    "lat0": "minLat",
-                    "long0": "minLon",
-                    "lat1": "maxLat",
-                    "long1": "maxLon"
-                }
-            },
-            "date": {
-                "daterange": {
-                    "start": "startDate",
-                    "end": "endDate"
-                }
-            },
-            "point": {
-                "geoloc": {
-                    "lat": "latitude",
-                    "long": "longitude"
-                }
-            },
-            "tags": {
-                "hashtag": "tags"
-            },
-            "custom_number_1": {
-                "id": "custom_number_1"
-            },
-            "custom_string_1": {
-                "user": "custom_string_1"
-            }
-        }
-    }
-}
-```
-
-__configList__ - The list of JSON configuration objects that contain registries of external intents-like services.  These objects can either be read from JSON files available through a local or remote web server or be returned in responses from HTTP requests.
-
-__imageDirectory__ - The directory containing the images for the applications used in the links.  This directory can be located on either a local or remote web server.
-
-__fileProperties__ - (Optional) An object containing the names of specific properties used for the applications in the JSON configuration:
-
-* __url__: The name of the URL field containing the base URL of the application.  Default:  url
-* __name__: The name of the application.  Default:  name
-* __image__: The name of the image field containing the image for the application.  Default:  image
-* __services__: The name of the object containing the list of available services for the application.
-
-Example JSON configuration object for external services:
-```JSON
-{
-  "Google Maps": {
-    "url": "https://www.google.com/maps",
-    "name": "Google Maps",
-    "image": "google-maps.png",
-    "services": {
-      "geoloc": "@{{geoloc.lat}},{{geoloc.long}},12z",
-      "geobounds": "@{{geobounds.lat0}},{{geobounds.long0}},12z"
-    }
-  },
-  "Twitter": {
-    "url": "https://twitter.com",
-    "name": "Twitter",
-    "image": "twitter.png",
-    "services": {
-      "hashtag": "hashtag/{{hashtag}}",
-      "user": "{{user}}"
-    }
-  },
-  "My Application": {
-    "url": "http://my-application",
-    "name": "My Application",
-    "image": "my-application.png",
-    "services": {
-      "daterange": "?date={{daterange.start}},{{daterange.end}}",
-      "geoloc": "?location={{geoloc.lat}},{{geoloc.long}}",
-      "geobounds": "?bounds={{geobounds.lat0}},{{geobounds.long0}},{{geobounds.lat1}},{{geobounds.long1}}",
-      "hashtag": "?hashtag={{hashtag}}",
-      "id": "?id={{id}}",
-      "user": "?user={{user}}"
-    },
-  }
-}
-```
-
-__servicesMappings__ - An object containing Neon mappings and their equivalents from the "services" in the JSON configuration.  Note that multiple Neon mappings can refer to the same service.
-
-__argsMappings__ - An object containing Neon mappings and the data expected by their equivalents from the "services" in the JSON configuration.  The data may be an object containing the service argument and its equivalent Neon mapping:
-```JSON
-{
-    "externalServices": {
-        "argsMappings": {
-            "tags": {
-                "hashtag": "tags"
-            }
-        }
-    }
-}
-```
-Alternatively, the data may be an object containing the service argument and another object containing properties of the service argument and their equivalent Neon mappings:
-```JSON
-{
-    "externalServices": {
-        "argsMappings": {
-            "date": {
-                "daterange": {
-                    "start": "startDate",
-                    "end": "endDate"
-                }
-            }
-        }
-    }
-}
-```
-Each table can specify the Neon mappings for its own columns; please see [__Table Object Options__](#table-object-options) for details.  The following mappings are automatically derived from other Neon mappings and thus do not have to be specified in the Neon configuration file:
-* __startDate__ - Derived from __date__
-* __endDate__ - Derived from __date__
-* __minLat__ - Derived from __latitude__
-* __maxLat__ - Derived from __latitude__
-* __minLon__ - Derived from __longitude__
-* __maxLon__ - Derived from __longitude__
-
-
 ## __Help Options__
 __guide__ - (Optional) File location of a guide to link to in the navigation bar help menu.
 
 __video__ - (Optional) Location of a video to link to in the navigation bar help menu.
-
-## __File Options__
-__datasets__ - (Optional) List of JSON file locations containing an object with a __dataset__ property that has the same options as [__Dataset Object Options__](#dataset-object-options).
-
-__layouts__ - (Optional) List of JSON file locations containing other layouts. Each file has the following properties:
-
-* __name__: The name of the layout
-* __layout__: List of visualization objects with the same properties as [__Visualization Object Options__](#visualization-object-options). Example:
-
-```JSON
-{
-    "name": "earthquakes",
-    "layout": [{
-        "sizeX": 2,
-        "sizeY": 2,
-        "type": "timeline-selector",
-        "bindings": {
-            "date-field": "'time'"
-        }
-    }, {
-        "sizeX": 4,
-        "sizeY": 2,
-        "type": "query-results-table"
-    }]
-}
-
-```
