@@ -70,6 +70,8 @@ __layouts__ - An object containg names of visualization layouts each mapped to a
 * __icon__ (Optional)
 * __sizex__ (Optional)
 * __sizey__ (Optional)
+* __row__ (Optional)
+* __col__ (Optional)
 * __bindings__ (Optional)
  
 Undefined properties are set to their default values.  Please see [__Visualization Object Options__](#visualization-object-options) for details.
@@ -81,7 +83,8 @@ __visualizations__ - (Optional) An array of visualization objects that updates t
 * __icon__ (Optional)
 * __sizex__ (Optional)
 * __sizey__ (Optional)
-
+* __row__ (Optional)
+* __col__ (Optional)
 
 Undefined properties are set to their default values.  Please see [__Visualization Object Options__](#visualization-object-options) for details.
 
@@ -408,8 +411,10 @@ Example:
     "name": "Map",
     "icon": "Map64",
     "type": "map",
-    "sizeX": 4,
-    "sizeY": 4,
+    "sizex": 4,
+    "sizey": 4,
+    "row":   0,
+    "col":   0,
     "bindings": {
         "title": "myTitle"
     }
@@ -436,6 +441,9 @@ __sizex__ - (Optional) The starting width of the visualization. By default, the 
 
 __sizey__ - (Optional) The starting height of the visualization which is directly proportional to the width.
 
+__row__ - (Optional) The starting row position of the visualization. Note that if another visualization is in that spot, the visualization will appear in the next available position.
+
+__col__ - (Optional) The starting column position of the visualization. Note that if another visualization is in that spot, the visualization will appear in the next available position.
 
 
 __bindings__ - (Optional) The data bindings used by the visualization. Whenever visualizations are created (by loading a dashboard or dataset) they will use the data bindings defined in the __layouts__ property of the configuration file to set their starting database, table, fields, and other options. If no data binding is set for a database, table, or field, a visualization will use the first option in the appropriate dropdown (or no option). We suggest that you configure bindings for visualization objects in the __layouts__ property so the dashboard shows the desired data whenever the corresponding dataset is loaded.
