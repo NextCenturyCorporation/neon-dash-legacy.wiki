@@ -23,7 +23,6 @@ Created by the Next Century Neon Development Team
 * [__Multiple Layer Visualization Configuration__](#multiple-layer-visualization-configuration)
 * [__Dashboard Options__](#dashboard-options)
 * [__External Services Options__](#external-services-options)
-* [__User-ALE Options__](#user-ale-options)
 * [__Help Options__](#help-options)
 * [__File Options__](#file-options)
 
