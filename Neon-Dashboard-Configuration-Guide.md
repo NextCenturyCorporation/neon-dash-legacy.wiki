@@ -69,8 +69,8 @@ __layouts__ - An object containg names of visualization layouts each mapped to a
 * __type__ (Required)
 * __name__ (Optional)
 * __icon__ (Optional)
-* __sizeX__ (Optional)
-* __sizeY__ (Optional)
+* __sizex__ (Optional)
+* __sizey__ (Optional)
 * __bindings__ (Optional)
  
 Undefined properties are set to their default values.  Please see [__Visualization Object Options__](#visualization-object-options) for details.
@@ -80,9 +80,9 @@ __visualizations__ - (Optional) An array of visualization objects that updates t
 * __type__ (Required)
 * __name__ (Optional)
 * __icon__ (Optional)
-* __sizeX__ (Optional)
-* __sizeY__ (Optional)
-* __exclude__ (Optional)
+* __sizex__ (Optional)
+* __sizey__ (Optional)
+
 
 Undefined properties are set to their default values.  Please see [__Visualization Object Options__](#visualization-object-options) for details.
 
@@ -90,7 +90,7 @@ __dashboard__ - (Optional) Miscellaneous properties. Please see [__Dashboard Opt
 
 __externalServices__ - (Optional) Properties for linking the Neon Dashboard to external applications through web-intents-like services.  Please see [__External Services Options__](#external-services-options) for details.
 
-__userale__ - (Optional) Properties for logging user interaction through Draper Laboratory's User-ALE library.  Please see [__User-ALE Options__](#user-ale-options) for details.
+
 
 For more information about the User-ALE library, visit their [GitHub Page](https://github.com/draperlaboratory/user-ale).
 
