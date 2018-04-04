@@ -418,18 +418,13 @@ Example:
 
 __type__ - The type of visualization:
 
-* Aggregation Table:  __aggregationTable__
+
 * Bar Chart:  __barChart__
 * Data Table:  __dataTable__
-* Gantt Chart:  __ganttChart__
 * Filter Builder:  __filterBuilder__
 * Line Chart:  __lineChart__
 * Map:  __map__
-* Network Graph:  __networkGraph__
-* News Feed:  __newsFeed__
-* Ops Clock:  __opsClock__
 * Scatter Plot:  __scatterPlot__
-* Suburst Chart:  __sunburstChart__
 * Text Cloud:  __textCloud__
 * Timeline:  __timeline__
 
@@ -437,11 +432,11 @@ __name__ - (Optional) A label for the visualization displayed in the "Add Visual
 
 __icon__ - (Optional) The name of the icon for the visualization displayed in the "Add Visualization" popup.
 
-__sizeX__ - (Optional) The starting width of the visualization. By default, the width is divided into 24 columns. Therefore, a visualization with a __sizeX__ of 6 would have a width of 1/3rd of the screen.
+__sizex__ - (Optional) The starting width of the visualization. By default, the width is divided into 24 columns. Therefore, a visualization with a __sizeX__ of 6 would have a width of 1/3rd of the screen.
 
-__sizeY__ - (Optional) The starting height of the visualization which is directly proportional to the width.
+__sizey__ - (Optional) The starting height of the visualization which is directly proportional to the width.
 
-__exclude__ - (Optional) Whether to exclude the visualization from the list available through the "Add Visualization" popup.
+
 
 __bindings__ - (Optional) The data bindings used by the visualization. Whenever visualizations are created (by loading a dashboard or dataset) they will use the data bindings defined in the __layouts__ property of the configuration file to set their starting database, table, fields, and other options. If no data binding is set for a database, table, or field, a visualization will use the first option in the appropriate dropdown (or no option). We suggest that you configure bindings for visualization objects in the __layouts__ property so the dashboard shows the desired data whenever the corresponding dataset is loaded.
 
