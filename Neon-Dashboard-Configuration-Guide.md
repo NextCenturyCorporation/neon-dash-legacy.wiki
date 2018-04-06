@@ -39,7 +39,7 @@ Notes on file protections:
 
 ## __Configuration File Options__
 
-__datasets__ - An array of dataset objects representing datasets available through the NEON Dashboard. Each dataset objects has the following properties:
+__datasets__ - (Required) An array of dataset objects representing datasets available through the NEON Dashboard. Each dataset objects has the following properties:
 
 * __name__
 * __datastore__
@@ -51,7 +51,7 @@ __datasets__ - An array of dataset objects representing datasets available throu
 
 Please see [__Dataset Object Options__](#dataset-object-options) for details.
 
-__layouts__ - An object containg names of visualization layouts each mapped to an array of visualization objects. These define the structure, orientation, and default options for visualizations in a dashboard. Layouts here are available for the objects in the __datasets__ property. Each visualization object has the following properties:
+__layouts__ - (Required) An object containg names of visualization layouts each mapped to an array of visualization objects. These define the structure, orientation, and default options for visualizations in a dashboard. Layouts here are available for the objects in the __datasets__ property. Each visualization object has the following properties:
 
 * __type__ (Required)
 * __name__ (Optional)
@@ -99,21 +99,21 @@ Example:
 }
 ```
 
-__name__ - A label for the dataset displayed in the UI.
+__name__ - (Required) A label for the dataset displayed in the UI.
 
-__datastore__ - The type of database server:
+__datastore__ - (Required) The type of database server:
 
 * mongo
 * sparksql
 * elasticsearch
 
-__hostname__ - The host name/address of the database server.
+__hostname__ - (Required) The host name/address of the database server.
 
 __layout__ - (Optional) The name of the visualization layout created when the dataset is displayed. The name corresponds to the layout in the __layouts__ property. Default: "default".
 
 __connectOnLoad__ - (Optional) Whether this dataset is automatically displayed when the dashboard is first loaded. If multiple datasets have this value set to true, only the first one with this field will be loaded. Default: false.
 
-__databases__ - An array of database objects each with the following properties:
+__databases__ - (Required) An array of database objects each with the following properties:
 
 * __name__
 * __prettyName__
@@ -144,11 +144,11 @@ For more information about relations, please see the [Neon Dashboard User Guide]
 
 ## __Database Object Options__
 
-__name__ - The name of the database.
+__name__ - (Required) The name of the database.
 
 __prettyName__ - (Optional) A label for the database displayed in the UI. Default: The database __name__.
 
-__tables__ - An array of table/collection objects each with the following properties:
+__tables__ - (Required) An array of table/collection objects each with the following properties:
 
 * __name__
 * __prettyName__
@@ -159,7 +159,7 @@ Tables will appear in dropdown boxes in the oreder they are listed. Please see [
 
 ## __Table Object Options__
 
-__name__ - The name of the table.
+__name__ - (Required) The name of the table.
 
 __prettyName__ - (Optional) A label for the table displayed in the UI. Default: The table __name__.
 
@@ -183,7 +183,7 @@ __Note:  Mappings are now deprecated in favor of [__Visualization Object Options
 
 ## __Field Object Options__
 
-__columnName__ - The name of the field in the table.
+__columnName__ - (Required) The name of the field in the table.
 
 __prettyName__ - (Optional) A label for the field displayed in the UI. Default: The field __name__.
 
@@ -205,7 +205,7 @@ Example:
 }
 ```
 
-__type__ - The type of visualization:
+__type__ - (Required) The type of visualization:
 
 * Bar Chart:  __barChart__
 * Data Table:  __dataTable__
@@ -238,10 +238,10 @@ __Bar Chart__
 * __aggregationField__ - The aggregation field for for non-count aggregation types
 * __chartType__ - The bar chart type.  Default:  bar.  Options:  bar, horizontal
 * __colorField__ - The color field
-* __database__ - The database for a visualization
+* __database__ - The database
 * __dataField__ - The data field
 * __limit__ - The bar limit
-* __table__ - The table for a visualization
+* __table__ - The table
 * __title__ - The visualization title shown in the UI
 * __unsharedFilterField__ - The unshared filter field
 * __unsharedFilterValue__ - The unshared filter value
@@ -249,29 +249,29 @@ __Bar Chart__
 __Data Table__
 * __allColumnStatus__ - Whether to show or hide the data columns on load.  Default:  show.  Options:  show, hide
 * __arrayFilterOperator__ - The operator to use on multiple filters.  Default:  and.  Options:  and, or
-* __database__ - The database for a visualization
+* __database__ - The database
 * __exceptionToStatus__ - The array of fields names to exempt from __allColumStatus__
 * __filterable__ - Whether a visualization is filterable.  Default:  false
 * __filterFields__ - The array of filter field objects
 * __idField__ - The ID field
 * __limit__ - The row limit
 * __sortField__ - The sort field
-* __table__ - The table for a visualization
+* __table__ - The table
 * __title__ - The visualization title shown in the UI
 * __unsharedFilterField__ - The unshared filter field
 * __unsharedFilterValue__ - The unshared filter value
 
 __Document Viewer__
-* __database__ - The database for a visualization
+* __database__ - The database
 * __dataField__ - The data field
 * __dateField__ - The date field
 * __idField__ - The ID field
 * __limit__ - The document limit
-* __metadataFields__ - The array of fields to show in the Document Viewer in addition to document text.  Please see [__Document Viewer Configuration__](#document-viewer-metadata)
-* __popoutFields__ - The array of fields to show in the Document Viewer popout.  Please see [__Document Viewer Configuration__](#document-viewer-metadata)
+* __metadataFields__ - The array of fields to show in the Document Viewer in addition to document text.  Please see [__Document Viewer Metadata Object Options__](#document-viewer-metadata-object-options)
+* __popoutFields__ - The array of fields to show in the Document Viewer popout.  Please see [__Document Viewer Metadata Object Options__](#document-viewer-metadata-object-options)
 * __showSelect__ - Whether to show the select button.  Default:  false
 * __showText__ - Whether to show the text button.  Default:  false
-* __table__ - The table for a visualization
+* __table__ - The table
 * __title__ - The visualization title shown in the UI
 * __unsharedFilterField__ - The unshared filter field
 * __unsharedFilterValue__ - The unshared filter value
@@ -279,11 +279,11 @@ __Document Viewer__
 __Line Chart__
 * __aggregation__ - The aggregation type.  Options:  count, average, sum, max, min
 * __aggregationField__ - The aggregation field for for non-count aggregation types
-* __database__ - The database for a visualization
+* __database__ - The database
 * __dateField__ - The date field
 * __groupField__ - The group field
 * __limit__ - The group limit
-* __table__ - The table for a visualization
+* __table__ - The table
 * __title__ - The visualization title shown in the UI
 * __unsharedFilterField__ - The unshared filter field
 * __unsharedFilterValue__ - The unshared filter value
@@ -306,12 +306,12 @@ __Map__
 
 __Scatter Plot__
 * __colorField__ - The color field
-* __database__ - The database for a visualization
+* __database__ - The database
 * __displayGridLines__ - Whether to show gridlines.  Default:  true
 * __displayTicks__ - Whether to show ticks.  Default:  true
 * __labelField__ - The label field
 * __limit__ - The point limit
-* __table__ - The table for a visualization
+* __table__ - The table
 * __title__ - The visualization title shown in the UI
 * __unsharedFilterField__ - The unshared filter field
 * __unsharedFilterValue__ - The unshared filter value
@@ -320,21 +320,21 @@ __Scatter Plot__
 
 __Text Cloud__
 * __configFilter__ - A filter object with __lhs__, __operator__, and __rhs__ string properties
-* __database__ - The database for a visualization
+* __database__ - The database
 * __dataField__ - The data field
 * __limit__ - The text limit
 * __sizeAggregation__ - The capitalized aggregation type.  Default:  AVG.  Options:  COUNT, AVG, SUM, MIN, MAX
 * __sizeField__ - The size field
-* __table__ - The table for a visualization
+* __table__ - The table
 * __title__ - The visualization title shown in the UI
 * __unsharedFilterField__ - The unshared filter field
 * __unsharedFilterValue__ - The unshared filter value
 
 __Timeline__
-* __database__ - The database for a visualization
+* __database__ - The database
 * __dateField__ - The date field
 * __granularity__ - The date granularity.  Default:  day.  Options:  minute, hour, day, month, year
-* __table__ - The table for a visualization
+* __table__ - The table
 * __title__ - The visualization title shown in the UI
 * __unsharedFilterField__ - The unshared filter field
 * __unsharedFilterValue__ - The unshared filter value
@@ -397,21 +397,21 @@ Example:
 }
 ```
 
-__title__ - (Optional) A label for the map layer displayed in the UI. Default: The map __title__.
+__title__ - A label for the map layer displayed in the UI. Default: The map __title__.
 
 __database__ - The name of the database.
 
 __table__ - The name of the table.
 
-__colorField__ - (Optional) The name of the color field.
+__colorField__ - The name of the color field.
 
-__dateField__ - (Optional) The name of the date field.
+__dateField__ - The name of the date field.
 
-__latitudeField__ - (Optional) The name of the latitude field.
+__latitudeField__ - The name of the latitude field.
 
-__longitudeField__ - (Optional) The name of the longitude field.
+__longitudeField__ - The name of the longitude field.
 
-__sizeField__ - (Optional) The name of the size field.
+__sizeField__ - The name of the size field.
 
 ## __Dashboard Options__
 
