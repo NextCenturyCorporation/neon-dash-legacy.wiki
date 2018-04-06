@@ -1,5 +1,3 @@
-# NOTE
-
 # __Neon Dashboard Configuration Guide (Development Version)__
 
 Development Version
