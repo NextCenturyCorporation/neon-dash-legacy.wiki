@@ -304,6 +304,20 @@ __Map__
 * __south__ - Number between -90 and 90
 * __west__ - Number between -180 and 180
 
+__Media Viewer__
+* __border__ - The border color ("grey", "red", "yellow").  Default:  "" (no border)
+* __delimiter__ - The delimiter for the linkField.  Default:  ","
+* __id__ - The ID to show on initialization.  Default:  "" (none)
+* __idField__ - The field for the select_id events.
+* __linkField__ - The field for the media links.  (__Deprecated__!  Please use __linkFields__)
+* __linkFields__ - The array of fields for the media links.
+* __linkPrefix__ - The prefix to add to the start of all links.  Default:  "" (none)
+* __nameField__ - The field for the media names.
+* __resize__ - Whether to resize the media to fit the visualization.  Default:  true
+* __typeField__ - The field for the media types ("img", "vid", or other).
+* __typeMap__ - An object of extensions mapped to media types ("img", "vid", or other), like `{"jpg": "img", "mov": "vid", "png": "img"}`.  Ignored if __typeField__ is populated.  Default:  {}
+* __url__ - Shows the media at the given URL.  Default:  "" (none)
+
 __Scatter Plot__
 * __colorField__ - The color field
 * __database__ - The database
