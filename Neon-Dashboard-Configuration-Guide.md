@@ -305,18 +305,18 @@ __Map__
 * __west__ - Number between -180 and 180
 
 __Media Viewer__
-* __border__ - The border color ("grey", "red", "yellow").  Default:  "" (no border)
-* __delimiter__ - The delimiter for the linkField.  Default:  ","
-* __id__ - The ID to show on initialization.  Default:  "" (none)
-* __idField__ - The field for the select_id events.
-* __linkField__ - The field for the media links.  (__Deprecated__!  Please use __linkFields__)
-* __linkFields__ - The array of fields for the media links.
-* __linkPrefix__ - The prefix to add to the start of all links.  Default:  "" (none)
-* __nameField__ - The field for the media names.
-* __resize__ - Whether to resize the media to fit the visualization.  Default:  true
-* __typeField__ - The field for the media types ("img", "vid", or other).
-* __typeMap__ - An object of extensions mapped to media types ("img", "vid", or other), like `{"jpg": "img", "mov": "vid", "png": "img"}`.  Ignored if __typeField__ is populated.  Default:  {}
-* __url__ - Shows the media at the given URL.  Default:  "" (none)
+* __border__ - The border color.  Options:  `'blue'`, `'grey'`, `'red'`, `'yellow'`.  Default:  `''` (no border)
+* __delimiter__ - The delimiter for the linkField.  Default:  `','`
+* __id__ - The ID to show on initialization.  Default:  `''` (none)
+* __idField__ - The field name for the select_id events.
+* __linkField__ - The field name for the media links.  (__Deprecated__!  Please use __linkFields__)
+* __linkFields__ - The array of field name for the media links.
+* __linkPrefix__ - The prefix to add to the start of all links.  Default:  `''` (none)
+* __nameField__ - The field name for the media names.
+* __resize__ - Whether to resize the media to fit the visualization.  Default:  `true`
+* __typeField__ - The field name for the media types (with values `'img'`, `'vid'`, or other).
+* __typeMap__ - An object of extensions mapped to media types (`'img'`, `'vid'`, or other), like `{"jpg": "img", "mov": "vid", "png": "img"}`.  Ignored if __typeField__ is populated.  Default:  `{}`
+* __url__ - Shows the media at the given URL.  Default:  `''` (none)
 
 __Scatter Plot__
 * __colorField__ - The color field
@@ -343,6 +343,35 @@ __Text Cloud__
 * __title__ - The visualization title shown in the UI
 * __unsharedFilterField__ - The unshared filter field
 * __unsharedFilterValue__ - The unshared filter value
+
+__Thumbnail Grid__
+* __ascending__ - Whether to sort ascending.  Default:  `false`
+* __border__ - The border type from the following list.  Overrides __categoryField__.  Default:  `''`
+  * `'percentField'` (uses the __percentField__ and __borderPercentThreshold__)
+  * `'percentCompare'` (uses the __compareField__, __percentField__, and __borderCompareValue__, and __borderPercentThreshold__)
+  * A color.  Options:  `'blue'`, `'grey'`, `'red'`, `'yellow'`
+* __borderCompareValue__ - The value to compare to the value in __compareField__ if __border__ is `'percentCompare'`.  Default:  `''` (none)
+* __borderPercentThreshold__ - The threshold to compare to the value in __percentField__ if __border__ is either `'percentCompare'` or `'percentField'`.  Default:  `0.5`
+* __categoryField__ - The field name for the media category to compare to the __objectIdField__ and set the border if __border__ is not set.
+* __compareField__ - The field name to compare to the __borderCompareValue__ if __border__ is `'percentCompare'`.
+* __cropAndScale__ - Whether to crop and/or scale the media in the grid.  Options:  `'scale'`, `'crop'`, `'both'`.  Default:  `''` (none)
+* __defaultLabel__ - The default label to show for the media if their __objectNameField__ and __predictedNameField__ are empty.  Default:  `''` (none)
+* __defaultPercent__ - The default percent to show for the media if their __percentField__ is empty.  Default:  `''` (none)
+* __filterField__ - The field name to use for the filter.
+* __idField__ - The field name for the select_id events.
+* __ignoreSelf__ - Whether to ignore its own filters.  Default:  `'false'`
+* __linkField__ - The field name for the media links.
+* __linkPrefix__ - The prefix to add to the start of all links.  Default:  `''` (none)
+* __nameField__ - The field name for the media names shown in the title tooltip.
+* __objectIdField__ - The field name for the media identifier to compare to the __categoryField__ and set the border if __border__ is not set.
+* __objectNameField__ - The field name for the media names shown in the labels.
+* __openOnMouseClick__ - Whether to open the media in a new tab on mouse click.  Default:  `'true'`
+* __percentField__ - The field name for the media percents.
+* __predictedNameField__ - The field name for the media names shown in the labels.
+* __sortField__ - The field name for the media query sorting.
+* __textMap__ - An object with the optional properties `actual`, `name`, and `prediction` mapped to labels shown in the title tooltip.  Default:  `{ actual: 'Actual', name: '', prediction: 'Prediction' }`
+* __typeField__ - The field name for the media types (with values `'img'`, `'vid'`, or other).
+* __typeMap__ - An object of extensions mapped to media types (`'img'`, `'vid'`, or other), like `{"jpg": "img", "mov": "vid", "png": "img"}`.  Ignored if __typeField__ is populated.  Default:  `{}`
 
 __Timeline__
 * __database__ - The database
