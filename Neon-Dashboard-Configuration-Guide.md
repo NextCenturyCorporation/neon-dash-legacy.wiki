@@ -207,6 +207,8 @@ Example:
 
 __type__ - (Required) The type of visualization:
 
+* Aggregation:  __aggregation__ (__WIP__)
+* Annotation Viewer:  __annotationViewer__ (__WIP__)
 * Bar Chart:  __barChart__
 * Data Table:  __dataTable__
 * Document Viewer:  __documentViewer__
@@ -216,8 +218,8 @@ __type__ - (Required) The type of visualization:
 * Media Viewer:  __mediaViewer__ (__WIP__)
 * Network Graph:  __networkGraph__ (__WIP__)
 * Scatter Plot:  __scatterPlot__
-* Stacked Timeline:  __stackedTimeline__ (__WIP__)
 * Text Cloud:  __textCloud__
+* Thumbnail Grid:  __thumbnailGrid__ (__WIP__)
 * Timeline:  __timeline__
 * Wiki Viewer:  __wikiViewer__
 
@@ -231,120 +233,214 @@ __col__ - (Optional) The starting column position of the visualization. Note tha
 
 __bindings__ - (Optional) The data bindings used by the visualization. Whenever visualizations are created (by loading a dashboard or dataset) they will use the data bindings defined in the __layouts__ property of the configuration file to set their starting database, table, fields, and other options. If no data binding is set for a database, table, or field, a visualization will use the first option in the appropriate dropdown (or no option). We suggest that you configure bindings for visualization objects in the __layouts__ property so the dashboard shows the desired data whenever the corresponding dataset is loaded.
 
-List of bindings by visualization:
+### __Bindings by Visualization__
 
-__Bar Chart__
-* __aggregation__ - The aggregation type.  Options:  count, average, sum, max, min
-* __aggregationField__ - The aggregation field for for non-count aggregation types
-* __chartType__ - The bar chart type.  Default:  bar.  Options:  bar, horizontal
-* __colorField__ - The color field
-* __database__ - The database
-* __dataField__ - The data field
-* __limit__ - The bar limit
-* __table__ - The table
-* __title__ - The visualization title shown in the UI
-* __unsharedFilterField__ - The unshared filter field
-* __unsharedFilterValue__ - The unshared filter value
+#### __Aggregation__
+TODO
 
-__Data Table__
-* __allColumnStatus__ - Whether to show or hide the data columns on load.  Default:  show.  Options:  show, hide
-* __arrayFilterOperator__ - The operator to use on multiple filters.  Default:  and.  Options:  and, or
-* __database__ - The database
-* __exceptionToStatus__ - The array of fields names to exempt from __allColumStatus__
-* __filterable__ - Whether a visualization is filterable.  Default:  false
-* __filterFields__ - The array of filter field objects
-* __idField__ - The ID field
-* __limit__ - The row limit
-* __sortField__ - The sort field
-* __table__ - The table
-* __title__ - The visualization title shown in the UI
-* __unsharedFilterField__ - The unshared filter field
-* __unsharedFilterValue__ - The unshared filter value
+#### __Annotation Viewer__
+TODO
 
-__Document Viewer__
-* __database__ - The database
-* __dataField__ - The data field
-* __dateField__ - The date field
-* __idField__ - The ID field
-* __limit__ - The document limit
+#### __Bar Chart__
+
+Required:
+* __database__ - The database name.
+* __dataField__ - The field name for the bars.
+* __table__ - The table name.
+
+Optional:
+* __aggregation__ - The aggregation type.  Options:  `'count'`, `'average'`, `'sum'`, `'max'`, `'min'`.  Default:  `'count'`
+* __aggregationField__ - The field name for all queries with non-count __aggregation__ types.
+* __andFilters__ - Whether to AND multiple filters together rather than OR them.  Default:  `true`
+* __chartType__ - The bar chart type.  Options:  `'bar'`, `'horizontal'`.  Default:  `'bar'`
+* __colorField__ - The field name for the bar color.
+* __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __ignoreSelf__ - Whether the visualization will ignore its own filters.  Default:  `'true'`
+* __limit__ - The bar limit.  Default:  `10`
+* __logScale__ - Whether to use a log scale for the main data axis.  Default:  `false`
+* __scaleManually__ - Whether to scale the main data axis manually using __scaleMin__ and/or __scaleMax__.  Default:  `false`
+* __scaleMax__ - The maximum value on the main data axis if __scaleManually__ is true.  Default:  `''` (none)
+* __scaleMin__ - The minimum value on the main data axis if __scaleManually__ is true.  Default:  `''` (none)
+* __sortAlphabetically__ - Whether to sort the bars alphabetically.  Default:  `false`
+* __title__ - The visualization title shown in the UI.  Default:  the visualization name
+* __unsharedFilterField__ - The unshared filter field name.
+* __unsharedFilterValue__ - The unshared filter value.  Default:  `''`
+* __yPercentage__ - The percentage of the visualization width for the Y-axis.  Default:  `0.2`
+
+#### __Data Table__
+
+Required:
+* __database__ - The database name.
+* __table__ - The table name.
+* __sortField__ - The field name for the query sorting.
+
+Optional:
+* __allColumnStatus__ - Whether to show or hide the data columns on load.  Options:  `'show'`, `'hide'`.  Default:  `'show'`
+* __arrayFilterOperator__ - The operator to use on multiple filters.  Default:  `'and'`.  Options:  `'and'`, `'or'`
+* __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
+* __customEventsToPublish__ - An array of objects with a string `id` (event name) and an array `fields` of objects with a string `field` (field name).  Default:  `[]`
+* __exceptionToStatus__ - The array of fields names to exempt from __allColumStatus__.
+* __fieldsConfig__ - An array of objects with `name` and `hide` properties to configure the columns that are shown on initialization and their order.  Overrides __exceptionToStatus__.  Default:  `[]`
+* __filterable__ - Whether the visualization is filterable.  Default:  `false`
+* __filterFields__ - The array of field names to use for the filters.
+* __heatmapDivisor__ - The divisor used with __heatmapField__.  Default:  `0` (none)
+* __heatmapField__ - The field name for coloring the rows with an orange-to-blue heatmap.
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __idField__ - The field name for the unique IDs.  Sends __select_id__ events.
+* __ignoreSelf__ - Whether the visualization will ignore its own filters.  Default:  `'true'`
+* __limit__ - The row limit.  Default:  `100`
+* __singleFilter__ - Whether to only allow a single filter at a time.  Default:  `false`
+* __skinny__ - Whether to show the table with skinny styling.  Default:  `false`
+* __sortDescending__ - Whether to sort the rows descending.  Default:  `true`
+* __title__ - The visualization title shown in the UI.  Default:  the visualization name
+* __unsharedFilterField__ - The unshared filter field name.
+* __unsharedFilterValue__ - The unshared filter value.  Default:  `''`
+
+#### __Document Viewer__
+
+Required:
+* __database__ - The database name.
+* __dataField__ - The field name for the main text data.
+* __table__ - The table name.
+
+Optional:
+* __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
+* __dateField__ - The field name for the dates.
+* __hideSource__ - Whether to hide the source button.  Default:  `false`
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __idField__ - The field name for the unique IDs.  Sends __select_id__ events.
+* __limit__ - The document limit.  Default:  `50`
 * __metadataFields__ - The array of fields to show in the Document Viewer in addition to document text.  Please see [__Document Viewer Metadata Object Options__](#document-viewer-metadata-object-options)
 * __popoutFields__ - The array of fields to show in the Document Viewer popout.  Please see [__Document Viewer Metadata Object Options__](#document-viewer-metadata-object-options)
-* __showSelect__ - Whether to show the select button.  Default:  false
-* __showText__ - Whether to show the text button.  Default:  false
-* __table__ - The table
-* __title__ - The visualization title shown in the UI
-* __unsharedFilterField__ - The unshared filter field
-* __unsharedFilterValue__ - The unshared filter value
+* __showSelect__ - Whether to show the select button.  Default:  `false`
+* __showText__ - Whether to show the text button.  Default:  `false`
+* __title__ - The visualization title shown in the UI.  Default:  the visualization name
+* __unsharedFilterField__ - The unshared filter field name.
+* __unsharedFilterValue__ - The unshared filter value.  Default:  `''`
 
-__Line Chart__
-* __aggregation__ - The aggregation type.  Options:  count, average, sum, max, min
-* __aggregationField__ - The aggregation field for for non-count aggregation types
-* __database__ - The database
-* __dateField__ - The date field
-* __groupField__ - The group field
-* __limit__ - The group limit
-* __table__ - The table
-* __title__ - The visualization title shown in the UI
-* __unsharedFilterField__ - The unshared filter field
-* __unsharedFilterValue__ - The unshared filter value
+#### __Filter Builder__
 
-__Map__
-* __clustering__ - The clustering mode.  Default:  points.  Options:  points, clusters
-* __clusterPixelRange__ - The cluster pixel range.  Default:  15
-* __customServer__ A custom map server object with __useCustomServer__, __mapUrl__, and __layer__ string properties
-* __disableCtrlZoom__ - Whether to disable ctrl-zoom.  Default:  false
-* __east__ - Number between -180 and 180
-* __hoverPopupEnabled__ - Whether to enable hover popups.  Default:  false
-* __hoverSelect__ - A configuration object with a __hoverTime__ number property
+Optional:
+* __clauseConfig__ - The filters to set in the visualization on initialization.  An array of objects with `database`, `field`, `id`, `operator`, `table`, and `value` properties (all required).  Default:  `[]`
+* __requireAll__ - Whether to AND all of the filters rather than OR them.  Default:  `false`
+
+#### __Line Chart__
+
+Required:
+* __database__ - The database name.
+* __dateField__ - The field name for the dates (X-axis data).
+* __table__ - The table name.
+
+Optional:
+* __aggregation__ - The aggregation type.  Options:  `'count'`, `'average'`, `'sum'`, `'max'`, `'min'`.  Default:  `'count'`
+* __aggregationField__ - The field name for all queries with non-count __aggregation__ types.
+* __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
+* __granularity__ - The date granularity.  Options:  `'hour'`, `'day'`, `'month'`, `'year'`.  Default:  `'day'`
+* __groupField__ - The field name for the groups (individual lines).
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __limit__ - The group limit.  Default:  `10`
+* __title__ - The visualization title shown in the UI.  Default:  the visualization name
+* __unsharedFilterField__ - The unshared filter field name.
+* __unsharedFilterValue__ - The unshared filter value.  Default:  `''`
+
+#### __Map__
+
+Optional:
+* __clustering__ - The clustering mode.  Options:  `'points'`, `'clusters'`.  Default:  `'points'`
+* __clusterPixelRange__ - The clustering pixel range.  Default:  `15`
+* __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
+* __customServer__ A custom map server object with `useCustomServer`, `mapUrl`, and `layer` string properties.
+* __disableCtrlZoom__ - Whether to disable ctrl-zoom behavior.  Default:  `false`
+* __east__ - The right bounds of the map view on initialization (between -180 and 180).
+* __hoverPopupEnabled__ - Whether to enable hover popups.  Default:  `false`
+* __hoverSelect__ - A configuration object with a `hoverTime` number property.
 * __layers__ - An array of layer configuration objects.  Please see [__Map Layer Object Options__](#map-layer-object-options)
-* __mapType__ - The map type.  Default:  Leaflet.  Options:  Leaflet, Cesium
-* __minClusterSize__ - The minimum cluster size.  Default:  5
-* __north__ - Number between -90 and 90
-* __singleColor__ - Whether to only show points in a single color.  Default:  false
-* __south__ - Number between -90 and 90
-* __west__ - Number between -180 and 180
+* __mapType__ - The map type.  Options:  `'Leaflet'`, `'Cesium'`.  Default:  `'Leaflet'`
+* __minClusterSize__ - The minimum clustering size.  Default:  `5`
+* __north__ - The top bounds of the map view on initialization (between -90 and 90).
+* __singleColor__ - Whether to only show points in a single color.  Default:  `false`
+* __south__ - The bottom bounds of the map view on initialization (between -90 and 90).
+* __title__ - The visualization title shown in the UI.  Default:  the visualization name
+* __unsharedFilterField__ - The unshared filter field name.
+* __unsharedFilterValue__ - The unshared filter value.  Default:  `''`
+* __west__ - The left bounds of the map view on initialization (between -180 and 180).
 
-__Media Viewer__
-* __border__ - The border color.  Options:  `'blue'`, `'grey'`, `'red'`, `'yellow'`.  Default:  `''` (no border)
-* __delimiter__ - The delimiter for the linkField.  Default:  `','`
-* __id__ - The ID to show on initialization.  Default:  `''` (none)
-* __idField__ - The field name for the select_id events.
+#### __Media Viewer__
+
+Required:
+* __database__ - The database name.
+* __idField__ - The field name for the unique IDs.  Listens for __select_id__ events.
 * __linkField__ - The field name for the media links.  (__Deprecated__!  Please use __linkFields__)
 * __linkFields__ - The array of field name for the media links.
+* __table__ - The table name.
+
+Optional:
+* __border__ - The border color.  Options:  `'blue'`, `'grey'`, `'red'`, `'yellow'`.  Default:  `''` (none)
+* __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
+* __customEventsToReceive__ - An array of objects with a string `id` (event name) and an array `fields` of objects with a string `field` (field name) and a string `label` (pretty name).  Added given link data as media to existing tabs (with slider if needed).  Default:  `[]`
+* __delimiter__ - The delimiter for the linkField.  Default:  `','`
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __id__ - The ID to show on initialization.  Default:  `''` (none)
 * __linkPrefix__ - The prefix to add to the start of all links.  Default:  `''` (none)
 * __nameField__ - The field name for the media names.
 * __resize__ - Whether to resize the media to fit the visualization.  Default:  `true`
-* __typeField__ - The field name for the media types (with values `'img'`, `'vid'`, or other).
+* __title__ - The visualization title shown in the UI.  Default:  the visualization name
+* __typeField__ - The field name for the media types with values `'img'`, `'vid'`, or other.
 * __typeMap__ - An object of extensions mapped to media types (`'img'`, `'vid'`, or other), like `{"jpg": "img", "mov": "vid", "png": "img"}`.  Ignored if __typeField__ is populated.  Default:  `{}`
+* __unsharedFilterField__ - The unshared filter field name.
+* __unsharedFilterValue__ - The unshared filter value.  Default:  `''`
 * __url__ - Shows the media at the given URL.  Default:  `''` (none)
 
-__Scatter Plot__
-* __colorField__ - The color field
-* __database__ - The database
-* __displayGridLines__ - Whether to show gridlines.  Default:  true
-* __displayTicks__ - Whether to show ticks.  Default:  true
-* __labelField__ - The label field
-* __limit__ - The point limit
-* __table__ - The table
-* __title__ - The visualization title shown in the UI
-* __unsharedFilterField__ - The unshared filter field
-* __unsharedFilterValue__ - The unshared filter value
-* __xField__ - The x-axis field
-* __yField__ - The y-axis field
+#### __Network Graph__
+TODO
 
-__Text Cloud__
-* __configFilter__ - A filter object with __lhs__, __operator__, and __rhs__ string properties
-* __database__ - The database
-* __dataField__ - The data field
-* __limit__ - The text limit
-* __sizeAggregation__ - The capitalized aggregation type.  Default:  AVG.  Options:  COUNT, AVG, SUM, MIN, MAX
-* __sizeField__ - The size field
-* __table__ - The table
-* __title__ - The visualization title shown in the UI
-* __unsharedFilterField__ - The unshared filter field
-* __unsharedFilterValue__ - The unshared filter value
+#### __Scatter Plot__
 
-__Thumbnail Grid__
+Required:
+* __database__ - The database name.
+* __table__ - The table name.
+* __xField__ - The field name for the X-axis data.
+* __yField__ - The field name for the X-axis data.
+
+Optional:
+* __colorField__ - The field name for the point colors.
+* __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
+* __displayGridLines__ - Whether to show gridlines.  Default:  `true`
+* __displayTicks__ - Whether to show ticks.  Default:  `true`
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __labelField__ - The field name for the point labels.
+* __limit__ - The point limit.  Default:  `1000`
+* __title__ - The visualization title shown in the UI.  Default:  the visualization name
+* __unsharedFilterField__ - The unshared filter field name.
+* __unsharedFilterValue__ - The unshared filter value.  Default:  `''`
+
+#### __Text Cloud__
+
+Required:
+* __database__ - The database name.
+* __dataField__ - The field name for the text data.
+* __table__ - The table name.
+
+Optional:
+* __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __limit__ - The text limit.  Default:  `40`
+* __sizeAggregation__ - The capitalized aggregation type.  Options:  `'COUNT'`, `'AVG'`, `'SUM'`, `'MIN'`, `'MAX'`.  Default:  `'AVG'`
+* __sizeField__ - The field name for the text size.
+* __title__ - The visualization title shown in the UI.  Default:  the visualization name
+* __unsharedFilterField__ - The unshared filter field name.
+* __unsharedFilterValue__ - The unshared filter value.  Default:  `''`
+
+#### __Thumbnail Grid__
+
+Required:
+* __database__ - The database name.
+* __linkField__ - The field name for the media links.
+* __sortField__ - The field name for the media query sorting.
+* __table__ - The table name.
+
+Optional:
 * __ascending__ - Whether to sort ascending.  Default:  `false`
 * __border__ - The border type from the following list.  Overrides __categoryField__.  Default:  `''`
   * `'percentField'` (uses the __percentField__ and __borderPercentThreshold__)
@@ -354,13 +450,16 @@ __Thumbnail Grid__
 * __borderPercentThreshold__ - The threshold to compare to the value in __percentField__ if __border__ is either `'percentCompare'` or `'percentField'`.  Default:  `0.5`
 * __categoryField__ - The field name for the media category to compare to the __objectIdField__ and set the border if __border__ is not set.
 * __compareField__ - The field name to compare to the __borderCompareValue__ if __border__ is `'percentCompare'`.
+* __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
+* __customEventsToPublish__ - An array of objects with a string `id` (event name) and an array `fields` of objects with a string `field` (field name).  Default:  `[]`
 * __cropAndScale__ - Whether to crop and/or scale the media in the grid.  Options:  `'scale'`, `'crop'`, `'both'`.  Default:  `''` (none)
 * __defaultLabel__ - The default label to show for the media if their __objectNameField__ and __predictedNameField__ are empty.  Default:  `''` (none)
 * __defaultPercent__ - The default percent to show for the media if their __percentField__ is empty.  Default:  `''` (none)
 * __filterField__ - The field name to use for the filter.
-* __idField__ - The field name for the select_id events.
-* __ignoreSelf__ - Whether to ignore its own filters.  Default:  `'false'`
-* __linkField__ - The field name for the media links.
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __idField__ - The field name for the unique IDs.
+* __ignoreSelf__ - Whether the visualization will ignore its own filters.  Default:  `'false'`
+* __limit__ - The bar limit.  Default:  `30`
 * __linkPrefix__ - The prefix to add to the start of all links.  Default:  `''` (none)
 * __nameField__ - The field name for the media names shown in the title tooltip.
 * __objectIdField__ - The field name for the media identifier to compare to the __categoryField__ and set the border if __border__ is not set.
@@ -368,19 +467,39 @@ __Thumbnail Grid__
 * __openOnMouseClick__ - Whether to open the media in a new tab on mouse click.  Default:  `'true'`
 * __percentField__ - The field name for the media percents.
 * __predictedNameField__ - The field name for the media names shown in the labels.
-* __sortField__ - The field name for the media query sorting.
+* __title__ - The visualization title shown in the UI.  Default:  the visualization name
 * __textMap__ - An object with the optional properties `actual`, `name`, and `prediction` mapped to labels shown in the title tooltip.  Default:  `{ actual: 'Actual', name: '', prediction: 'Prediction' }`
 * __typeField__ - The field name for the media types (with values `'img'`, `'vid'`, or other).
 * __typeMap__ - An object of extensions mapped to media types (`'img'`, `'vid'`, or other), like `{"jpg": "img", "mov": "vid", "png": "img"}`.  Ignored if __typeField__ is populated.  Default:  `{}`
+* __unsharedFilterField__ - The unshared filter field name.
+* __unsharedFilterValue__ - The unshared filter value.  Default:  `''`
 
-__Timeline__
-* __database__ - The database
-* __dateField__ - The date field
-* __granularity__ - The date granularity.  Default:  day.  Options:  minute, hour, day, month, year
-* __table__ - The table
-* __title__ - The visualization title shown in the UI
-* __unsharedFilterField__ - The unshared filter field
-* __unsharedFilterValue__ - The unshared filter value
+#### __Timeline__
+
+Required:
+* __database__ - The database name.
+* __dateField__ - The field name for the dates.
+* __table__ - The table name.
+
+Optional:
+* __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
+* __granularity__ - The date granularity.  Options:  `'minute'`, `'hour'`, `'day'`, `'month'`, `'year'`.  Default:  `'day'`
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __title__ - The visualization title shown in the UI.  Default:  the visualization name
+* __unsharedFilterField__ - The unshared filter field name.
+* __unsharedFilterValue__ - The unshared filter value.  Default:  `''`
+* __yLabel__ - The Y-axis label.  Default:  `'Count'`
+
+#### __Wiki Viewer__
+
+Required:
+* __database__ - The database name.
+* __idField__ - The field name for the unique IDs.  Listens for __select_id__ events.
+* __linkField__ - The field name for the wikipedia links.
+* __table__ - The table name.
+
+Optional:
+* __id__ - The ID to show on initialization.  Default:  `''` (none)
 
 ## __Document Viewer Metadata Object Options__
 
@@ -440,21 +559,17 @@ Example:
 }
 ```
 
-__title__ - A label for the map layer displayed in the UI. Default: The map __title__.
+Required:
+* __database__ - The name of the database.
+* __latitudeField__ - The name of the latitude field.
+* __longitudeField__ - The name of the longitude field.
+* __table__ - The name of the table.
 
-__database__ - The name of the database.
-
-__table__ - The name of the table.
-
-__colorField__ - The name of the color field.
-
-__dateField__ - The name of the date field.
-
-__latitudeField__ - The name of the latitude field.
-
-__longitudeField__ - The name of the longitude field.
-
-__sizeField__ - The name of the size field.
+Optional:
+* __colorField__ - The name of the color field.
+* __dateField__ - The name of the date field.
+* __sizeField__ - The name of the size field.
+* __title__ - A label for the map layer displayed in the UI. Default: The map __title__.
 
 ## __Dashboard Options__
 
