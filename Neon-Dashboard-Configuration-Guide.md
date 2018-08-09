@@ -236,7 +236,46 @@ __bindings__ - (Optional) The data bindings used by the visualization. Whenever 
 ### __Bindings by Visualization__
 
 #### __Aggregation__
-TODO
+
+Required:
+* __database__ - The database name.
+* __table__ - The table name.
+* __type__ - The visualization type.  Options:  `'bar-h'`, `'bar-v'`, `'doughnut'`, `'histogram'`, `'line'`, `'list'`, `'line-xy'`, `'pie'`, `'scatter'`, `'scatter-xy'`.
+* __xField__ - The field name for the X-axis data.
+
+Required if __type__ is `'list-xy'` or`'scatter-xy'`:
+* __yField__ - The field name for the Y-axis data.
+
+Optional:
+* __aggregation__ - The aggregation type.  Options:  `'count'`, `'average'`, `'sum'`, `'max'`, `'min'`.  Default:  `'count'`
+* __aggregationField__ - The field name for all queries with non-count __aggregation__ types.
+* __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
+* __dualView__ - Whether to show a dual view with main and zoomed visualizations.  Ignored unless __type__ is `'histogram'`, `'line'`, or `'line-xy'`.  Options:  `'on'` (always on), `'filter'` (only show zoom on filter), or other (always off).  Default:  `''` (none)
+* __granularity__ - The granularity of any date axis.  Options:  `'minute'`, `'hour'`, `'day'`, `'month'`, `'year'`.  Default:  `'year'`
+* __groupField__ - The field name for the groups in the visualization (stacked bars, separate lines, pie layers, etc.).
+* __hideGridLines__ - Whether to hide grid lines.  Default:  `false`
+* __hideGridTicks__ - Whether to hide grid ticks.  Default:  `false`
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `false`
+* __ignoreSelf__ - Whether the visualization will ignore its own filters.  Default:  `false`
+* __limit__ - The query results limit.  Default:  `10000`
+* __lineCurveTension__ - The bezier curve tension of lines (between 0 and 1).  Default:  `0.3`
+* __lineFillArea__ - Whether to fill the area below lines.  Default:  `false`
+* __logScaleX__ - Whether to use a log scale for the X-axis.  Default:  `false`
+* __logScaleY__ - Whether to use a log scale for the Y-axis.  Default:  `false`
+* __notFilterable__ - Whether the visualization is not filterable.  Default:  `false`
+* __requireAll__ - Whether to AND all of the filters rather than OR them.  Default:  `false`
+* __savePrevious__ - Whether to save previous data that may be hidden once filtered.  Default:  `false`
+* __scaleMaxX__ - The maximum value of the X-axis.  If none, it will be set automatically.  Default:  `''` (none)
+* __scaleMinX__ - The minimum value of the X-axis.  If none, it will be set automatically.  Default:  `''` (none)
+* __scaleMaxY__ - The maximum value of the Y-axis.  If none, it will be set automatically.  Default:  `''` (none)
+* __scaleMinY__ - The minimum value of the Y-axis.  If none, it will be set automatically.  Default:  `''` (none)
+* __showHeat__ - Whether to show heat in a `list` visualization.  Default:  `false`
+* __sortByAggregation__ - Whether to sort by the aggregation value (high to low) rather than alphabetically.  Default:  `false`
+* __timeFill__ - Whether to fill the visualization with missing times for any date axis based on the __granularity__.  Default:  `false`
+* __title__ - The visualization title shown in the UI.  Default:  the visualization name
+* __unsharedFilterField__ - The unshared filter field name.
+* __unsharedFilterValue__ - The unshared filter value.  Default:  `''`
+* __yPercentage__ - The percentage of the visualization width used for the Y-axis.  Default:  `0.3`
 
 #### __Annotation Viewer__
 TODO
@@ -255,8 +294,8 @@ Optional:
 * __chartType__ - The bar chart type.  Options:  `'bar'`, `'horizontal'`.  Default:  `'bar'`
 * __colorField__ - The field name for the bar color.
 * __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
-* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
-* __ignoreSelf__ - Whether the visualization will ignore its own filters.  Default:  `'true'`
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `false`
+* __ignoreSelf__ - Whether the visualization will ignore its own filters.  Default:  `true`
 * __limit__ - The bar limit.  Default:  `10`
 * __logScale__ - Whether to use a log scale for the main data axis.  Default:  `false`
 * __scaleManually__ - Whether to scale the main data axis manually using __scaleMin__ and/or __scaleMax__.  Default:  `false`
@@ -266,7 +305,7 @@ Optional:
 * __title__ - The visualization title shown in the UI.  Default:  the visualization name
 * __unsharedFilterField__ - The unshared filter field name.
 * __unsharedFilterValue__ - The unshared filter value.  Default:  `''`
-* __yPercentage__ - The percentage of the visualization width for the Y-axis.  Default:  `0.2`
+* __yPercentage__ - The percentage of the visualization width used for the Y-axis.  Default:  `0.2`
 
 #### __Data Table__
 
@@ -286,9 +325,9 @@ Optional:
 * __filterFields__ - The array of field names to use for the filters.
 * __heatmapDivisor__ - The divisor used with __heatmapField__.  Default:  `0` (none)
 * __heatmapField__ - The field name for coloring the rows with an orange-to-blue heatmap.
-* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `false`
 * __idField__ - The field name for the unique IDs.  Sends __select_id__ events.
-* __ignoreSelf__ - Whether the visualization will ignore its own filters.  Default:  `'true'`
+* __ignoreSelf__ - Whether the visualization will ignore its own filters.  Default:  `true`
 * __limit__ - The row limit.  Default:  `100`
 * __singleFilter__ - Whether to only allow a single filter at a time.  Default:  `false`
 * __skinny__ - Whether to show the table with skinny styling.  Default:  `false`
@@ -308,7 +347,7 @@ Optional:
 * __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
 * __dateField__ - The field name for the dates.
 * __hideSource__ - Whether to hide the source button.  Default:  `false`
-* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `false`
 * __idField__ - The field name for the unique IDs.  Sends __select_id__ events.
 * __limit__ - The document limit.  Default:  `50`
 * __metadataFields__ - The array of fields to show in the Document Viewer in addition to document text.  Please see [__Document Viewer Metadata Object Options__](#document-viewer-metadata-object-options)
@@ -338,7 +377,7 @@ Optional:
 * __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
 * __granularity__ - The date granularity.  Options:  `'hour'`, `'day'`, `'month'`, `'year'`.  Default:  `'day'`
 * __groupField__ - The field name for the groups (individual lines).
-* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `false`
 * __limit__ - The group limit.  Default:  `10`
 * __title__ - The visualization title shown in the UI.  Default:  the visualization name
 * __unsharedFilterField__ - The unshared filter field name.
@@ -380,7 +419,7 @@ Optional:
 * __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
 * __customEventsToReceive__ - An array of objects with a string `id` (event name) and an array `fields` of objects with a string `field` (field name) and a string `label` (pretty name).  Added given link data as media to existing tabs (with slider if needed).  Default:  `[]`
 * __delimiter__ - The delimiter for the linkField.  Default:  `','`
-* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `false`
 * __id__ - The ID to show on initialization.  Default:  `''` (none)
 * __linkPrefix__ - The prefix to add to the start of all links.  Default:  `''` (none)
 * __nameField__ - The field name for the media names.
@@ -408,7 +447,7 @@ Optional:
 * __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
 * __displayGridLines__ - Whether to show gridlines.  Default:  `true`
 * __displayTicks__ - Whether to show ticks.  Default:  `true`
-* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `false`
 * __labelField__ - The field name for the point labels.
 * __limit__ - The point limit.  Default:  `1000`
 * __title__ - The visualization title shown in the UI.  Default:  the visualization name
@@ -424,7 +463,7 @@ Required:
 
 Optional:
 * __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
-* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `false`
 * __limit__ - The text limit.  Default:  `40`
 * __sizeAggregation__ - The capitalized aggregation type.  Options:  `'COUNT'`, `'AVG'`, `'SUM'`, `'MIN'`, `'MAX'`.  Default:  `'AVG'`
 * __sizeField__ - The field name for the text size.
@@ -456,15 +495,15 @@ Optional:
 * __defaultLabel__ - The default label to show for the media if their __objectNameField__ and __predictedNameField__ are empty.  Default:  `''` (none)
 * __defaultPercent__ - The default percent to show for the media if their __percentField__ is empty.  Default:  `''` (none)
 * __filterField__ - The field name to use for the filter.
-* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `false`
 * __idField__ - The field name for the unique IDs.
-* __ignoreSelf__ - Whether the visualization will ignore its own filters.  Default:  `'false'`
+* __ignoreSelf__ - Whether the visualization will ignore its own filters.  Default:  `false`
 * __limit__ - The bar limit.  Default:  `30`
 * __linkPrefix__ - The prefix to add to the start of all links.  Default:  `''` (none)
 * __nameField__ - The field name for the media names shown in the title tooltip.
 * __objectIdField__ - The field name for the media identifier to compare to the __categoryField__ and set the border if __border__ is not set.
 * __objectNameField__ - The field name for the media names shown in the labels.
-* __openOnMouseClick__ - Whether to open the media in a new tab on mouse click.  Default:  `'true'`
+* __openOnMouseClick__ - Whether to open the media in a new tab on mouse click.  Default:  `true`
 * __percentField__ - The field name for the media percents.
 * __predictedNameField__ - The field name for the media names shown in the labels.
 * __title__ - The visualization title shown in the UI.  Default:  the visualization name
@@ -484,7 +523,7 @@ Required:
 Optional:
 * __configFilter__ - An object with `lhs`, `operator`, and `rhs` string properties that sets a hidden background filter on the visualization.
 * __granularity__ - The date granularity.  Options:  `'minute'`, `'hour'`, `'day'`, `'month'`, `'year'`.  Default:  `'day'`
-* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `'false'`
+* __hideUnfiltered__ - Whether to hide all the visualization data if it is unfiltered.  Default:  `false`
 * __title__ - The visualization title shown in the UI.  Default:  the visualization name
 * __unsharedFilterField__ - The unshared filter field name.
 * __unsharedFilterValue__ - The unshared filter value.  Default:  `''`
