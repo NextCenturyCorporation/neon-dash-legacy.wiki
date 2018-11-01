@@ -354,6 +354,7 @@ Optional:
 * __popoutFields__ - The array of fields to show in the Document Viewer popout.  Please see [__Document Viewer Metadata Object Options__](#document-viewer-metadata-object-options)
 * __showSelect__ - Whether to show the select button.  Default:  `false`
 * __showText__ - Whether to show the text button.  Default:  `false`
+* __sortField__ - The field name for the query sorting.
 * __title__ - The visualization title shown in the UI.  Default:  the visualization name
 * __unsharedFilterField__ - The unshared filter field name.
 * __unsharedFilterValue__ - The unshared filter value.  Default:  `''`
